@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<!--<html manifest="manifest.appcache">-->
+<html>
+
+<head>
+	<title>DCA Compliant</title>
+	<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+	<meta name="description" content="" />
+	<meta name="keywords" content="" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, maximum-scale=1.0">
+	<link rel="icon" href="" type="image/gif" sizes="32x32">
+	<link rel="stylesheet" href="css/jquery.mobile-1.4.5.min.css">
+    <link rel="stylesheet" href="css/jqm-demos.css"> 
+    
+    <!-- CUSTOM CSS -->
+    <link rel="stylesheet" href="css/jqmobilecust.css">
+	<link rel="manifest" href="manifest.webmanifest">
+	<script type="text/javascript" src="js/pwacompat.min.js"></script>
+
+</head>
+
+<body>
+<div data-role="page" class="jqm-demos">
+
+	<!-- /header -->
+	<a href="#leftpanel3" class="ui-btn ui-shadow ui-corner-all ui-btn-inline ui-mini"><img class="h-8 w-auto" src="assets/images/logo.png" alt="Workflow" /></a>
+	
+	<!-- leftpanel3  -->
+	<div data-role="panel" id="leftpanel3" data-position="left" data-display="overlay" data-theme="a">
+
+		<ul>
+			<li><a href="javascript:void(0);" id="homel" name="homel">Home</a></li>
+			<li><a href="javascript:void(0);" id="agl" name="agl">Agencies</a></li>
+			<li><a href="javascript:void(0);" id="jobql" name="jobql">Manage Queue</a></li>
+			<li><a href="javascript:void(0);" id="gall" name="gall">Temp Image Queue</a></li>
+			<li><a href="javascript:void(0);" id="clearimg" name="clearimg">Clear Image Queue</a></li>
+			<li><a href="javascript:void(0);" id="clrdb" name="clrdb">Clean Database</a></li>
+			<li><a href="javascript:void(0);" id="clrstrg" name="clrstrg">Clear Storage</a></li>
+			<li><a href="#demo-links" data-rel="close" class="ui-btn ui-shadow ui-corner-all ui-btn-a ui-icon-delete ui-btn-icon-left ui-btn-inline">Close panel</a></li>
+		 </ul>
+		
+	</div><!-- /leftpanel3 -->
+	
+	<br/>
+	<button class="indexDS-form-btn add-button" type="button" data-mini="false" data-inline="true" >ADD TO HOME</button>
+	<!-- End header -->
+		
+	
+	<div role="main" class="ui-content jqm-content">
+		<form action="javascript:void(0);" method="post" >
+        <h1>Add Agency</h1>
+		<div data-demo-html="true">
+			<div class="ui-field-contain">
+				<label for="username">Username *</label>
+				<input type="text" name="username" id="username"/>
+			</div>
+			
+			<div class="ui-field-contain">
+				<label for="password">Password *</label>
+				<input type="password" name="password" id="password" autocomplete="off" />
+				<input type="button" id="show" name="show" value="Show"/>
+			</div>
+			
+			<div class="ui-field-contain">
+				<label for="agencyid">Agency ID *</label>
+				<input type="text" name="agencyid" id="agencyid"/>
+			</div>
+			
+			<div class="ui-field-contain">
+				<label for="location">Location *</label>
+				<input type="text" name="location" id="location"/>
+			</div>
+			
+			<div class="ui-field-contain">				
+				<input type="checkbox" id="usessl" name="usessl" value="1" />
+				<label for="usessl">Use SSL</label>
+			</div>
+			
+			<div class="ui-field-contain">				
+				<input type="checkbox" id="usedloc" name="usedloc" value="1" />
+				<label for="usedloc">Post Direct Location</label>
+			</div>
+			
+			<div class="ui-field-contain">
+				<label for="username">DCA Compliant Username</label>
+				<input type="text" name="thdusername" id="thdusername" readonly />
+			</div>
+			
+			<div class="ui-field-contain">
+				<label for="password">DCA Compliant Password</label>
+				<input type="password" name="thdpassword" id="thdpassword" autocomplete="off" readonly />
+				<input type="button" id="showt" name="showt" value="Show"/>
+			</div>
+
+			<div class="ui-field-contain">
+				<div data-role="fieldcontain">
+				<fieldset data-role="controlgroup">
+					<legend>Choose Camera:</legend>
+					<input type="radio" class="" name="usecam" value="1" checked id="radio-choice-1">
+					<label for="radio-choice-1">Rear Camera Must</label>
+				
+					<input type="radio" class="" name="usecam" value="2" id="radio-choice-2">
+					<label for="radio-choice-2">Camera with Sources</label>
+				 </fieldset>
+				</div>
+			</div>
+		
+		<div data-demo-html="true">
+			<div class="ui-field-contain">
+				<fieldset data-role="controlgroup" data-type="horizontal">
+					<button type="button" class="" id="login" name="login">Login</button>
+					<button type="Reset" class="" id="reset" name="reset">Reset</button>
+				</fieldset>
+			</div>
+
+		</div>   
+		</form>
+		
+    </div>
+</div>
+
+		<script>
+			if ('serviceWorker' in navigator) {
+				window.addEventListener('load', function () {
+					navigator.serviceWorker.register('/sw.js').then(function (registration) {
+						// Registration was successful
+						console.log('ServiceWorker registration successful with scope: ', registration.scope);
+					}, function (err) {
+						// registration failed :(
+						console.log('ServiceWorker registration failed: ', err);
+					});
+				});
+			}
+		</script>
+			
+<script src="js/jquery.js"></script>
+<script src="newstuff/index1.js"></script>
+<script src="js/jquery.mobile-1.4.5.js"></script>
+<script src="js/alasql.js"></script>
+<script type="text/javascript" src="js/login.page.js"></script>
+<script type="text/javascript" src="js/hminst.page.js" defer></script>
+
+</body>
+
+</html>

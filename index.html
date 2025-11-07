@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<!-- LdmaxMobile - Interface design by Brihat Innovatives based on MIT licensed Skel Baseline -->
+<!--<html manifest="manifest.appcache">-->
+<html>
+
+<head>
+    <title>Rocketserve Offline App</title>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, maximum-scale=1.0">
+    <link rel="stylesheet" href="css/jquery.mobile-1.4.5.min.css">
+    <link rel="stylesheet" href="css/jqm-demos.css"> 
+    
+	<link rel="icon" href="" type="image/gif" sizes="32x32">
+	
+    <!-- CUSTOM CSS -->
+    <link rel="stylesheet" href="css/jqmobilecust.css">
+	<link rel="stylesheet" href="css/notifications.css">
+	
+    <link rel="manifest" href="manifest.webmanifest">
+	<script type="text/javascript" src="js/pwacompat.min.js"></script>
+
+
+	<link href="css/bootstrap.min.css" rel="stylesheet" >
+	<link href="vendors/simplebar/simplebar.min.css" rel="stylesheet">
+	<link href="assets/css/theme-rtl.min.css" type="text/css" rel="stylesheet" id="style-rtl">
+	<link href="assets/css/theme.min.css" type="text/css" rel="stylesheet" id="style-default">
+	<link href="assets/css/user-rtl.min.css" type="text/css" rel="stylesheet" id="user-style-rtl">
+	<link href="assets/css/user.min.css" type="text/css" rel="stylesheet" id="user-style-default">
+ 
+  	<script src="assets/js/config.js"></script>
+	<script> 
+		var phoenixIsRTL = window.config.config.phoenixIsRTL;
+		if (phoenixIsRTL) {
+		  var linkDefault = document.getElementById('style-default');
+		  var userLinkDefault = document.getElementById('user-style-default');
+		  linkDefault.setAttribute('disabled', true);
+		  userLinkDefault.setAttribute('disabled', true);
+		  document.querySelector('html').setAttribute('dir', 'rtl');
+		} else {
+		  var linkRTL = document.getElementById('style-rtl');
+		  var userLinkRTL = document.getElementById('user-style-rtl');
+		  linkRTL.setAttribute('disabled', true);
+		  userLinkRTL.setAttribute('disabled', true);
+		}
+	</script>
+	<style>
+	.disabled{background-color: #1692ff;color:white; pointer-events: none;} 
+	.ts-control,.dropdown-input{
+		border: 1px solid #c6c6c6 !important;
+	    border-radius: 30px;
+	    height: 40px;
+	} 
+	.ts-dropdown{
+		top:0!important;
+		margin-top: 0;
+		border: none;
+	    display: block;
+	    visibility: visible;
+	    box-shadow: none !important;
+	}
+	.ts-dropdown-content{
+		margin-top:1em;
+	}
+	.countduedates:hover{
+		cursor: pointer;
+	}
+	#btngeocodeaddress{font-size: 12px;} 
+	#txtsearchjobs:focus{border-color:#ced4da!important;box-shadow:none!important;}
+	</style>
+
+</head>
+
+<body>
+	<?php include 'navigations.php';?>
+
+	<div class="container content">
+
+		<div data-role="page" class="jqm-demo row">
+			<div class="col-12 mb-3 text-center">
+				<div class="text-center fw-bold fs--1  mb-2" style="background: #f443363b;" id="countnogeocode"></div>
+				<div class="text-center fw-bold fs--1  mb-2"  id="countduedates"></div>
+				<button class="btn btn-outline-success btn-sm mt-1" data-bs-toggle="modal" data-bs-target="#mcvideo">Video Tutorial</button>
+				<button class="btn btn-outline-danger btn-sm mt-1" name="btngeocodeaddress" id="btngeocodeaddress">Geocode Addresses</button>
+				<div class="text-center"> 
+				<button class=" btn btn-sm btn-outline-secondary mt-1" id="hrefresh" name="hrefresh" data-theme="a" type="button" data-mini="false" data-inline="true" >v5.0632031</button>
+				</div>
+			</div>
+			
+			<div role="main" class="col-lg-6 mx-auto bg-white">
+				<div class="row">
+					<div class="col-sm-12 col-lg-12 mb-3">  
+						<span id="lstorsp" name="lstorsp" class="fs--1"></span>
+		        	</div>	
+					<div class="col-sm-12 col-lg-12 mb-3" data-demo-html="true" >
+						<div class="form-floating">
+	                        <select class="form-select form-control-sm" name="agencydrop" id="agencydrop" data-native-menu="false">
+	                           	<option value="">Select Agency</option>
+	                        </select>
+                        	<label for="agencydrop">SELECT AGENCY</label>
+                    	</div>
+		        	</div>	
+		        	<div class="col-sm-12 col-lg-12 mb-3 text-center" data-demo-html="true">
+						<button type="button" class="btn btn-outline-info" id="download" name="download">Download Jobs</button> 
+		        	</div>		
+		        	<div class="col-sm-12 col-lg-12" id="demo" style="color:#ff0000"></div>		
+
+		        	<div  class="col-sm-12 col-lg-12 " data-demo-html="true">
+						<p id="gpserr" name="gpserr" style="color:red;"></p>
+						<p id="imgerr" name="imgerr" style="color:red;"></p>
+						<div class="ui-field-contain">
+							<div class="canvasdiv ">
+			                    <canvas id="canvas" class="w-100 border"></canvas>
+			                </div>
+						</div>
+					</div> 
+					<div class="col-sm-12 col-lg-6 mb-1 fs--1"  data-demo-html="true">
+						<span id="forlat"></span>
+					</div> 
+					<div class="col-sm-12 col-lg-6 mb-1 fs--1"  data-demo-html="true">
+						<span id="forlong"></span>
+					</div> 
+					<div class="col-sm-12 col-lg-6 mb-1 fs--1"  data-demo-html="true">
+						<span id="forgpsdate"></span>
+					</div> 
+					<div class="col-sm-12 col-lg-6 mb-1 fs--1"  data-demo-html="true">
+						<span id="foraccuracy"></span>
+					</div> 
+					<div class="col-sm-12 col-lg-6  d-none"  data-demo-html="true">
+						<div class="form-floating mb-3">
+						  <input type="text" class="form-control" id="latitude" placeholder="LATITUDE">
+						  <label for="latitude">LATITUDE</label>
+						</div>
+					</div>  
+					<div class="col-sm-12 col-lg-6  d-none"  data-demo-html="true">
+						<div class="form-floating mb-3">
+						  <input type="text" class="form-control" id="longitude" placeholder="LONGITUDE">
+						  <label for="longitude">LONGITUDE</label>
+						</div>
+						<input type="text"  id="timestamp">
+					</div>  
+					<div class="col-sm-12 col-lg-6 d-none"  data-demo-html="true">
+						<div class="form-floating mb-3">
+						  <input type="text" class="form-control" id="gpsdatetime" placeholder="GPS DATETIME">
+						  <label for="longitude">GPS DATETIME</label>
+						</div>
+					</div>  
+					<div class="col-sm-12 col-lg-6  d-none"  data-demo-html="true">
+						<div class="form-floating mb-3">
+						  <input type="text" class="form-control" id="accuracy" placeholder="ACCURACY">
+						  <label for="accuracy">ACCURACY</label>
+						</div>
+					</div>  
+					<div class="col-sm-12 col-lg-12 mb-1"  data-demo-html="true">
+						<div class="forgpserror fw-bold" style="color:red;"></div>
+					</div>  
+					<div class="col-sm-12 col-lg-12 mb-1 d-none showonmap"  data-demo-html="true">
+						<button id="btnshowonmap" class="w-100 btn btn-outline-danger btn-sm" />Show on Map</button>
+					</div>  
+					<div class="col-sm-12 col-lg-12 mb-1"  data-demo-html="true">
+						<button id="btnrecordgps" class="w-100 btn btn-outline-info btn-sm" />Record GPS</button>
+					</div> 
+					<div class="col-sm-12 col-lg-12 mb-1"  data-demo-html="true">
+						<div class="ui-field-contain w-100 btn btn-outline-info fortakephoto disabled mb-1">
+							<div class="fileUpload button special fit">
+								<span id="labelphoto">Take Photo</span>
+								<input id="TakePic" name="TakePic" type="file" accept="image/*;capture=camera" capture class="w-100 upload" />
+							</div>
+						</div>
+						
+						<div class="w-100 btn btn-outline-info">
+							<div class="fileUpload button special fit">
+								<span>Upload Photo From File System</span>
+								<input type="file" class="upload w-100" id="upPhoto" name="upPhoto" multiple="multiple" accept="image/*" />
+							</div>
+						</div>
+					</div>   
+					<!--<div class="col-sm-12 col-lg-12 mb-3 text-center d-none"  data-demo-html="true">
+						<div class="form-floating">
+	                        <select class="form-select form-control-sm"  name="jobbatch" id="jobbatch" data-native-menu="false">
+	                           	<option value="">Search / Select BatchID</option>
+	                        </select>
+                        	<label for="jobbatch">Search / Select BatchID</label>
+                    	</div>  
+			        </div> -->
+					<div class="col-sm-12 col-lg-12 mb-3 text-center"  data-demo-html="true">
+						<button type="button" class="btn btn-secondary mt-1" id="barscan" name="barscan">
+							<img class="flex" src="assets/images/barcode-icon-18-32.png" alt="">
+						</button>   
+			        </div>
+
+					<div class="col-sm-12 col-lg-12 mb-3 d-none" data-demo-html="true" data-demo-js="true" data-demo-css="true">
+						<form> 
+		                        <select class="filterable-select " id="joblist" name="joblist" data-native-menu="false">
+		                           	<option value="">Search job ID, name, or address</option>
+		                        </select>
+						</form> 
+			        </div> 
+
+					<div class="col-sm-12 col-lg-12 mb-3 " data-demo-html="true" data-demo-js="true" data-demo-css="true"> 
+						<div class="input-group mb-3">
+						  <span class="input-group-text" id="basic-addon1" style="border-right: 0!important;background-color: white!important;    padding-right: 0;"><i data-feather="search"></i></span>
+						  <input type="text" class="form-control" id="txtsearchjobs" placeholder="Search job ID, name, or address"aria-describedby="basic-addon1" style="border-left: 0;">
+						</div> 
+						<div class="mt-3 table-responsive">
+							<table class="table table-bordered d-none" id="tablejobsSelect" style="font-size: 12px;">
+								<thead class="d-none">
+									<tr><th></th></tr>
+								</thead>
+								<tbody id="tbodyjobsSelect">
+									<tr>
+										<td class="ps-2">No Jobs Found</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+			        </div>
+			        <div class="col-sm-12 col-lg-12 mb-3 d-none" data-demo-html="true" data-demo-js="true" data-demo-css="true">
+						<div class="ui-field-contain">
+							<textarea type="text" name="jobsel" id="jobsel" rows="5" class="txtareacl w-100"></textarea>
+						</div>     
+			        </div>
+					<div class="col-sm-12 col-lg-12 mb-3 text-center" data-demo-html="true">
+						<div class="text-center mb-2">
+							<span id="countSelectedJobs"></span><br/>
+							
+							<button  class="countbuttons d-none" id="btnshowjobs" data-status="show" style="font-size: 10px;color:green; text-decoration: underline;background: none;border: none;">Show Selected</button>
+							<button  class="countbuttons d-none" id="btnclearjobs" style="font-size: 10px;color:red; text-decoration: underline;background: none;border: none;">Clear Selected</button>
+						</div>
+						<div class="ui-field-contain">
+							<fieldset data-role="controlgroup" data-type="horizontal">
+								<button type="button" class="btn btn-outline-success" id="attempt" name="attempt">Attempt</button>
+								<button type="button" class="btn btn-outline-danger"" id="complete" name="complete">Complete</button>
+							</fieldset>
+						</div>
+					</div>          					
+				</div>
+			</div> 
+		</div>	
+	<div class="modal fade" id="mcvideo" tabindex="-1" aria-labelledby="mcvideolabel" aria-hidden="true">
+	  	<div class="modal-dialog">
+		    <div class="modal-content">
+		      	<div class="modal-header">
+			        <h5 class="modal-title" id="mcvideolabel">Video Tutorials</h5> 
+			        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+		      	</div>
+		      	<div class="modal-body">
+					<ul class="nav nav-tabs nav-tabs-tutorial" id="myTab" role="tablist">
+						<li class="nav-item" role="presentation">
+							<button class="nav-link active" id="phototutorial-tab" data-bs-toggle="tab" data-bs-target="#phototutorial" type="button" role="tab" aria-controls="phototutorial" aria-selected="true">Photo Tutorial</button>
+						</li>
+						<li class="nav-item" role="presentation">
+							<button class="nav-link" id="fulltutorial-tab" data-bs-toggle="tab" data-bs-target="#fulltutorial" type="button" role="tab" aria-controls="fulltutorial" aria-selected="false">Rocket Full Tutorial</button>
+						</li> 
+					</ul>
+					<div class="tab-content" id="myTabContent">
+					  <div class="tab-pane fade show active" id="phototutorial" role="tabpanel" aria-labelledby="phototutorial-tab">
+					    <div class="mt-5">
+					      <div class="mb-3 fs--1 bg-light text-center">Photo Tutorial</div>
+					      <div class="text-center">
+					        <a href="https://drive.google.com/file/d/1YnVYQcAhh2BrZzvYXRaIyIsFiLEFBMEC/view" target="_blank" class="btn btn-primary">
+					          Open Photo Tutorial 
+					        </a>
+					      </div>
+					    </div>
+					  </div>
+
+					  <div class="tab-pane fade" id="fulltutorial" role="tabpanel" aria-labelledby="fulltutorial-tab">
+					    <div class="mt-5">
+					      <div class="mb-3 fs--1 bg-light text-center">Rocket Full Tutorial</div>
+					      <div class="text-center">
+					        <a href="https://drive.google.com/file/d/1VUt0X52wJ-osQhBukTwV9gT-bYIgVOmG/view" target="_blank" class="btn btn-primary">
+					          Open Rocket Full Tutorial 
+					        </a>
+					      </div>
+					    </div>
+					  </div>
+					</div>
+		      	</div>
+			    <div class="modal-footer">
+			        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+			    </div>
+		    </div>
+	  	</div>
+	</div>
+	<div class="modal fade" id="mcmodal" data-bs-backdrop="static" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+	  	<div class="modal-dialog">
+		    <div class="modal-content">
+		      	<div class="modal-header">
+			        <h5 class="modal-title" id="mcmodallabel"></h5>
+			        <button type="button" class="btn-close closemodal" data-bs-dismiss="modal" aria-label="Close"></button>
+		      	</div>
+		      	<div class="modal-body">
+
+		      	</div>
+			    <div class="modal-footer">
+			        <button type="button" class="btn btn-outline-secondary closemodal" data-bs-dismiss="modal">Close</button>
+			    </div>
+		    </div>
+	  	</div>
+	</div>
+	<script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('sw.js').then(function (registration) {
+                    // Registration was successful
+                    console.log('ServiceWorker registration successful with scope: ', registration.scope);
+					console.log(registration);
+					hrefresh.onclick = function() {
+					  registration.update();
+					  location.reload();
+					}
+					
+					const subscription = registration.pushManager.
+					subscribe({
+					userVisibleOnly: true,
+					applicationServerKey: 'BGD8VZNuMrVQst5yBqzcbq-QXuoNobQTZB5-2S_MkJP76eSmMpcJprnJesb7z5MR8z2LERVsRz0by4goAWBYoj8'
+					}); 
+					console.log(subscription);
+					
+                }, function (err) {
+                    // registration failed :(
+                    console.log('ServiceWorker registration failed: ', err);
+                });
+            });
+	}
+
+	document.getElementById('hrefresh').addEventListener('click', async function unregisterAndClearCaches() {
+  		const registrations = await navigator.serviceWorker.getRegistrations();
+  		const unregisterPromises = registrations.map(registration => registration.unregister());
+
+  		const allCaches = await caches.keys();
+  		const cacheDeletionPromises = allCaches.map(cache => caches.delete(cache));
+
+  		await Promise.all([...unregisterPromises, ...cacheDeletionPromises]);
+
+		location.reload();
+	    })
+    </script>
+	 
+	<script src="js/jquery.js"></script>
+	<!-- <script type="text/javascript" src="js/getlocation.js"></script> -->
+	<script src="newstuff/index1.js"></script>
+	<!-- <script src="js/jquery.mobile-1.4.5.js"></script> -->
+	<script src="js/filterdrop1.js"></script>
+	<script type="text/javascript" src="js/piexif.js"></script> 
+    <script src="js/alasql.js"></script>
+	<script type="text/javascript" src="js/download.js"></script>
+	 
+
+	<script src="js/notifications_un.js"></script>
+	<script type="module" src="js/firebase-app-compat.js"></script>
+	 
+	
+	<script type="module" src="js/firebase-messaging-compat.js"></script>
+	<script type="module" src="js/firebase-analytics-compat.js"></script>
+	
+    <script type="text/javascript" src="js/index.page.js?v=24"></script>
+	<script type="text/javascript" src="js/common.js?v=3"></script>
+	
+	
+	<script type="module">
+	
+	//import firebase from "./js/firebase-app-compat.js";
+	//import "./js/firebase-messaging-compat.js";
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  var firebaseConfig = {
+	apiKey: "AIzaSyDrimMFtLjbaOfE9nv-MldE7G0wJuVbLms",
+	authDomain: "dcaapp-726c6.firebaseapp.com",
+	projectId: "dcaapp-726c6",
+	storageBucket: "dcaapp-726c6.appspot.com",
+	messagingSenderId: "924549857848",
+	appId: "1:924549857848:web:ec2f9c4541491c6889dccd"
+  };
+  // Initialize Firebase
+const app = firebase.initializeApp(firebaseConfig);
+
+
+// Initialize Firebase Cloud Messaging and get a reference to the service
+const messaging = firebase.messaging();
+
+  // IDs of divs that display registration token UI or request permission UI.
+  const tokenDivId = 'token_div';
+  const permissionDivId = 'permission_div';
+
+
+  // Handle incoming messages. Called when:
+  // - a message is received while the app has focus
+  // - the user clicks on an app notification created by a service worker
+  //   `messaging.onBackgroundMessage` handler.
+  messaging.onMessage((payload) => {
+    console.log('Message received. ', payload);
+	//console.log(payload.notification.title);
+    // Update the UI to include the received message.
+    appendMessage(payload);
+  });
+	
+	function resetUI() {
+    clearMessages();
+    showToken('loading...');
+    // Get registration token. Initially this makes a network call, once retrieved
+    // subsequent calls to getToken will return from cache.
+    messaging.getToken({vapidKey: 'BGD8VZNuMrVQst5yBqzcbq-QXuoNobQTZB5-2S_MkJP76eSmMpcJprnJesb7z5MR8z2LERVsRz0by4goAWBYoj8'}).then((currentToken) => {
+      if (currentToken) {
+		var fireres = alasql("SELECT count(*) as firecnt FROM fireparam");
+		if(paramres[0]['firecnt']>0)
+		{
+			alasql("Update fireparam set currentToken='"+currentToken+"' where fireprid=1");
+		}
+		else
+		{
+			alasql("INSERT INTO fireparam (currentToken) VALUES ('"+currentToken+"')");
+		}
+		var agncyres = alasql("SELECT * FROM login ");
+		console.log(agncyres);
+		/*for(var a=0;a<agncyres.length;a++)
+		{
+			var username = agncyres[a]['username'];
+			var password = agncyres[a]['password'];
+			var loc = agncyres[a]['dlocation'];
+			var usessl = agncyres[a]['usessl'];*/
+		
+			//sendTokenToServer(currentToken,username,password,loc,usessl);
+			sendTokenToServer(currentToken);
+			updateUIForPushEnabled(currentToken);
+		//}
+		
+      } else {
+        // Show permission request.
+        console.log('No registration token available. Request permission to generate one.');
+        // Show permission UI.
+        updateUIForPushPermissionRequired();
+        setTokenSentToServer(false);
+      }
+    }).catch((err) => {
+      console.log('An error occurred while retrieving token. ', err);
+      showToken('Error retrieving registration token. ', err);
+      setTokenSentToServer(false);
+    });
+  }
+
+
+  function showToken(currentToken) {
+    // Show token in console and UI.
+    /*const tokenElement = document.querySelector('#token');
+    tokenElement.textContent = currentToken;*/
+  }
+
+  // Send the registration token your application server, so that it can:
+  // - send messages back to this app
+  // - subscribe/unsubscribe the token from topics
+  //function sendTokenToServer(currentToken,username,password,loc,usessl) {
+function sendTokenToServer(currentToken) {
+    if (!isTokenSentToServer()) {
+		console.log('Sending token to server...');
+		// TODO(developer): Send the current token to your server.
+		setTokenSentToServer(true);	
+    } else {
+      console.log('Token already sent to server so won\'t send it again ' +
+          'unless it changes');
+    }
+	
+	var agncyres = alasql("SELECT * FROM login ");
+	console.log(agncyres);
+	
+	for(var a=0;a<agncyres.length;a++)
+	{
+		var agencyid = agncyres[a]['agencyid'];
+		var username = agncyres[a]['username'];
+		var password = agncyres[a]['password'];
+		var loc = agncyres[a]['dlocation'];
+		var usessl = agncyres[a]['usessl'];
+	
+		$.ajax({
+			type: 'POST',
+			url: "transpushnew.php",
+			data: {currentToken:currentToken,username:username,password:password,agencyid:agencyid,loc:loc,usessl:usessl},
+			success: function(resultData) 
+			{ 
+				//console.log(resultData);
+				//alert("Save Complete") 
+			}
+		});
+	}
+}
+
+  function isTokenSentToServer() {
+    return window.localStorage.getItem('sentToServer') === '1';
+  }
+
+  function setTokenSentToServer(sent) {
+    window.localStorage.setItem('sentToServer', sent ? '1' : '0');
+  }
+
+  function showHideDiv(divId, show) {
+    /*const div = document.querySelector('#' + divId);
+    if (show) {
+      div.style = 'display: visible';
+    } else {
+      div.style = 'display: none';
+    }*/
+  }
+
+  function requestPermission() {
+    console.log('Requesting permission...');
+    Notification.requestPermission().then((permission) => {
+      if (permission === 'granted') {
+        console.log('Notification permission granted.');
+        // TODO(developer): Retrieve a registration token for use with FCM.
+        // In many cases once an app has been granted notification permission,
+        // it should update its UI reflecting this.
+		
+        resetUI();
+      } else {
+        console.log('Unable to get permission to notify.');
+      }
+    });
+  }
+
+  function deleteToken() {
+    // Delete registration token.
+    messaging.getToken().then((currentToken) => {
+      messaging.deleteToken(currentToken).then(() => {
+        console.log('Token deleted.');
+        setTokenSentToServer(false);
+        // Once token is deleted update UI.
+        resetUI();
+      }).catch((err) => {
+        console.log('Unable to delete token. ', err);
+      });
+    }).catch((err) => {
+      console.log('Error retrieving registration token. ', err);
+      showToken('Error retrieving registration token. ', err);
+    });
+  }
+
+  // Add a message to the messages element.
+  function appendMessage(payload) {
+    /*const messagesElement = document.querySelector('#messages');
+    const dataHeaderElement = document.createElement('h5');
+    const dataElement = document.createElement('pre');
+    dataElement.style = 'overflow-x:hidden;';
+    dataHeaderElement.textContent = 'Received message:';
+    dataElement.textContent = JSON.stringify(payload, null, 2);
+    messagesElement.appendChild(dataHeaderElement);
+    messagesElement.appendChild(dataElement);*/
+	
+	/*window.createNotification({
+		// close on click
+		closeOnClick: false,
+		// displays close button
+		displayCloseButton: true,
+		// nfc-top-left
+		// nfc-bottom-right
+		// nfc-bottom-left
+		positionClass: 'nfc-top-left',
+		// callback
+		onclick: true,
+		// timeout in milliseconds
+		showDuration: 6500,
+		// success, info, warning, error, and none
+		theme: 'none'
+		})({
+			title: payload.notification.title,
+			message: payload.notification.body,
+			requireInteraction: true
+		});*/
+		
+		/*payload.notification.onclick = function(){
+			alert("here");
+		};*/
+		
+		
+		/*var notification = new Notification(payload.notification.title, {               
+            body: payload.notification.body,
+            requireInteraction: true     
+        });
+        notification.addEventListener("click", function (event) {
+            alert("onClick!");
+            event.preventDefault(); 
+            console.log('Notification clicked.');
+        } )
+        notification.addEventListener("close", function (event) {
+            alert("onClose!");
+            event.preventDefault(); 
+            console.log('Notification clicked.');
+        } )*/
+		
+		//console.log(payload.data.msgid);
+		
+		var agencyres = alasql("SELECT * FROM login where agencyid='"+payload.data.agencyid+"'");
+		//console.log(agencyres);
+		var username = agencyres[0]['username'];
+		var password = agencyres[0]['password'];
+		var loc = agencyres[0]['dlocation'];
+		var usessl = agencyres[0]['usessl'];
+		
+		//alert(payload.data.casenumber)
+		if(payload.data.casenumber && payload.data.casenumber!="" && payload.data.casenumber!="undefind")
+		{
+		window.createNotification({
+		// close on click
+		closeOnClick: false,
+		// displays close button
+		displayCloseButton: true,
+		// nfc-top-left
+		// nfc-bottom-right
+		// nfc-bottom-left
+		positionClass: 'nfc-top-left',
+		// callback
+		onclick: function (event) {
+            //alert(payload.data.msgid);
+            event.preventDefault(); 
+            console.log('Notification clicked.');
+			
+			/*$("#popup").css({
+				'position': 'absolute',
+					'left': $(this).offset().left,
+					'top': $(this).offset().top + $(this).height() + 5
+			}).show("slow").delay(3000).hide("slow");*/
+			var jbnum = payload.data.jobnumber;
+			if(jbnum>0)
+			{
+				var jbmsg = " and For Jobnumber: "+jbnum;
+			}
+			else
+			{
+				var jbmsg = "";
+			}
+			/*var w = window.open("", "Reply Message", "width=300, height=140, scrollbars=yes");
+			var $w = $(w.document.body);
+			$w.html("<b>Reply message</b> <br/>For Casenumber: "+payload.data.casenumber+jbmsg+"<br/><textarea cols='35' rows='3'></textarea><br/><br/><input type='submit' name='sndmsg' id='sndmsg' value='Send Message' />");*/
+        },
+		// timeout in milliseconds
+		showDuration: 29500,
+		// success, info, warning, error, and none
+		theme: 'none'
+		})({
+			title: payload.notification.title,
+			message: payload.notification.body,
+			casenumber: payload.data.casenumber,
+			jobnumber: payload.data.jobnumber,
+			agencyid: payload.data.agencyid,
+			msgid: payload.data.msgid,
+			username: username,
+			password: password,
+			loc: loc,
+			usessl: usessl,
+			ms: payload.data.ms,
+			requireInteraction: true
+		});
+  
+		}
+		
+  }
+
+  // Clear the messages element of all children.
+  function clearMessages() {
+    /*const messagesElement = document.querySelector('#messages');
+    while (messagesElement.hasChildNodes()) {
+      messagesElement.removeChild(messagesElement.lastChild);
+    }*/
+  }
+
+  function updateUIForPushEnabled(currentToken) {
+    showHideDiv(tokenDivId, true);
+    showHideDiv(permissionDivId, false);
+    showToken(currentToken);
+  }
+
+  function updateUIForPushPermissionRequired() {
+    showHideDiv(tokenDivId, false);
+    showHideDiv(permissionDivId, true);
+  }
+
+	resetUI();
+  
+	var ajax_call = function() {
+		console.log("Checking for new messages after 5 minutes");
+		resetUI();
+	};
+
+	var interval = 1000 * 60 * 5; // where X is your every X minutes
+
+	setInterval(ajax_call, interval);
+  
+  
+  /*self.addEventListener('notificationclick', function(event) {
+  console.log('On notification click: ', event.notification.tag);
+  event.notification.close();
+
+  // This looks to see if the current is already open and
+  // focuses if it is
+  event.waitUntil(clients.matchAll({
+    type: "window"
+  }).then(function(clientList) {
+    for (var i = 0; i < clientList.length; i++) {
+      var client = clientList[i];
+      if (client.url == '/' && 'focus' in client)
+        return client.focus();
+    }
+    if (clients.openWindow)
+      return clients.openWindow('/');
+  }));
+}); */
+
+/* notification.addEventListener('click', () => {
+        alert("here");
+    }); */
+  
+</script>
+
+
+	<script src="vendors/popper/popper.min.js"></script>
+	<script src="vendors/bootstrap/bootstrap.min.js"></script>
+	<script src="vendors/dayjs/dayjs.min.js"></script>
+	<script src="vendors/anchorjs/anchor.min.js"></script>
+	<script src="vendors/is/is.min.js"></script>
+	<script src="vendors/lodash/lodash.min.js"></script>
+	<script src="vendors/feather-icons/feather.min.js"></script>
+	
+	<script src="assets/js/phoenix.js"></script>
+	<script src="assets/js/shared.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<!-- LdmaxMobile - Interface design by Brihat Innovatives based on MIT licensed Skel Baseline -->
+<!--<html manifest="manifest.appcache">-->
+<html>
+
+<head>
+    <title>DCA Compliant</title>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, maximum-scale=1.0">
+    <link rel="stylesheet" href="css/jquery.mobile-1.4.5.min.css">
+    <link rel="stylesheet" href="css/jqm-demos.css"> 
+    
+	<link rel="icon" href="" type="image/gif" sizes="32x32">
+	
+    <!-- CUSTOM CSS -->
+    <link rel="stylesheet" href="css/jqmobilecust.css">
+    <link rel="manifest" href="manifest.webmanifest">
+	<script type="text/javascript" src="js/pwacompat.min.js"></script>
+
+</head>
+
+<body>
+<div data-role="page" class="jqm-demos">
+
+	<!-- /header -->
+	<div style="float:left">
+		<a href="#leftpanel3" class="ui-btn ui-shadow ui-corner-all ui-btn-inline ui-mini"><img class="h-8 w-auto" src="assets/images/logo.png" alt="Workflow" /></a>
+		
+		</div>
+	<div align="right">
+		<button id="hrefresh" name="hrefresh" data-theme="a" type="button" data-mini="false" data-inline="true" >v4.089</button>
+	</div>
+	<!-- leftpanel3  -->
+	<div data-role="panel" id="leftpanel3" data-position="left" data-display="overlay" data-theme="a">
+
+		<ul>
+			<li><a href="javascript:void(0);" id="homel" name="homel">Home</a></li>
+			<li><a href="javascript:void(0);" id="agl" name="agl">Agencies</a></li>
+			<li><a href="javascript:void(0);" id="jobql" name="jobql">Manage Queue</a></li>
+			<li><a href="javascript:void(0);" id="gall" name="gall">Manage Gallery</a></li>
+			<li><a href="javascript:void(0);" id="clrdb" name="clrdb">Clean Database</a></li>
+			<li><a href="javascript:void(0);" id="clrstrg" name="clrstrg">Clear Storage</a></li>
+			<li><a href="#demo-links" data-rel="close" class="ui-btn ui-shadow ui-corner-all ui-btn-a ui-icon-delete ui-btn-icon-left ui-btn-inline">Close panel</a></li>
+		 </ul>
+		
+	</div><!-- /leftpanel3 -->
+	<br/>
+	<!-- End header -->
+	
+	<div role="main" class="ui-content jqm-content">
+		<div data-demo-html="true">
+			<span id="lstorsp" name="lstorsp"></span>
+			<br/>
+			<div id="gpserr" style="color:red;"></div>
+		</div>
+		
+		<div data-demo-html="true">
+			<div class="ui-field-contain">
+				<label for="select-agencydrop">Select Agency</label>
+				<fieldset data-role="controlgroup" data-type="horizontal">
+					<select name="agencydrop" id="agencydrop" data-native-menu="false">
+						<option value="">Select Agency</option>
+						
+					</select>
+					<button type="button" class="" id="download" name="download">Download Jobs</button> 
+				</fieldset>
+            </div>
+                        
+        </div>
+		
+		<div data-demo-html="true">
+		
+			<div class="ui-field-contain">
+				<div class="canvasdiv ">
+	                            
+                    <canvas id="canvas"></canvas>
+                </div>
+			</div>
+		</div>
+		
+		<div data-demo-html="true">
+			<div class="ui-field-contain">
+				<div class="fileUpload button special fit">
+					<span>Take Photo</span>
+					<input id="TakePic" type="file" accept="image/*;capture=camera" capture class="upload" />
+				</div>
+			</div>
+			
+			<div class="ui-field-contain">
+				<div class="fileUpload button special fit">
+					<span>Upload Photo From File System</span>
+					<input type="file" class="upload" id="upPhoto" name="upPhoto" multiple="multiple" accept="image/*" />
+				</div>
+			</div>
+
+		</div>  
+
+		<div data-demo-html="true">
+			<div class="ui-field-contain">
+				<label for="select-jobbatch">Search / Select BatchID</label>
+				<select name="jobbatch" id="jobbatch" data-native-menu="false" >
+					<option value="">Search / Select BatchID</option>					
+				</select>
+				<button type="button" class="" id="barscan" name="barscan">
+				<img class="flex" src="assets/images/barcode-icon-18-32.png" alt=""></button>
+				
+            </div>
+                        
+        </div>
+		
+		<div data-demo-html="true" data-demo-js="true" data-demo-css="true">
+		<form>
+			<div class="ui-field-contain">
+			
+				<label for="select-joblist" class="">Job List</label>
+                        
+				<select class="filterable-select" id="joblist" name="joblist" data-native-menu="false">
+				<option value="">Search/Select Jobs</option>
+				</select>
+			
+            </div>
+		</form>
+			<div class="ui-field-contain">
+				<textarea type="text" name="jobsel" id="jobsel" rows="5" class="txtareacl" ></textarea>
+			</div>
+                        
+        </div>
+		
+		<div data-demo-html="true">
+			<div class="ui-field-contain">
+				<fieldset data-role="controlgroup" data-type="horizontal">
+					<button type="button" class="" id="attempt" name="attempt">Attempt</button>
+					<button type="button" class="" id="complete" name="complete">Complete</button>
+				</fieldset>
+			</div>
+
+		</div>   
+		         
+
+    </div>
+</div>
+	
+	<!-- <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('/sw.js').then(function (registration) {
+                    // Registration was successful
+                    console.log('ServiceWorker registration successful with scope: ', registration.scope);
+					console.log(registration);
+					hrefresh.onclick = function() {
+					  registration.update();
+					  location.reload();
+					}
+                }, function (err) {
+                    // registration failed :(
+                    console.log('ServiceWorker registration failed: ', err);
+                });
+            });
+	}
+
+	document.getElementById('hrefresh').addEventListener('click', async function unregisterAndClearCaches() {
+  		const registrations = await navigator.serviceWorker.getRegistrations();
+  		const unregisterPromises = registrations.map(registration => registration.unregister());
+
+  		const allCaches = await caches.keys();
+  		const cacheDeletionPromises = allCaches.map(cache => caches.delete(cache));
+
+  		await Promise.all([...unregisterPromises, ...cacheDeletionPromises]);
+
+		location.reload();
+	    })
+    </script> -->
+	
+	<script src="js/jquery.js"></script>
+	<script src="newstuff/index1.js"></script>
+	<script src="js/jquery.mobile-1.4.5.js"></script>
+	<script src="js/filterdrop1.js"></script>
+	<script type="text/javascript" src="js/piexif.js"></script>
+    <script src="js/alasql.js"></script>
+	<script type="text/javascript" src="js/download.js"></script>
+    <script type="text/javascript" src="js/indexnative.js"></script>
+	<script type="text/javascript" src="js/common.js"></script>
+</body>
+
+</html>

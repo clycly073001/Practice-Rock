@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!--<html manifest="manifest.appcache">-->
+<html>
+
+<head>
+	<title>Rocketserve</title>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/jquery.mobile-1.4.5.min.css">
+    <link rel="stylesheet" href="css/jqm-demos.css"> 
+    
+    <!-- CUSTOM CSS -->
+	<link rel="stylesheet" type="text/css" href="fonts/font-awesome-4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="css/jqmobilecust.css">
+    <link rel="manifest" href="manifest.webmanifest">
+
+    <link href="css/bootstrap.min.css" rel="stylesheet" >
+	<link href="vendors/simplebar/simplebar.min.css" rel="stylesheet">
+	<link href="assets/css/theme-rtl.min.css" type="text/css" rel="stylesheet" id="style-rtl">
+	<link href="assets/css/theme.min.css" type="text/css" rel="stylesheet" id="style-default">
+	<link href="assets/css/user-rtl.min.css" type="text/css" rel="stylesheet" id="user-style-rtl">
+	<link href="assets/css/user.min.css" type="text/css" rel="stylesheet" id="user-style-default">
+
+	<link href="assets/css/jquery.dataTables.min.css" type="text/css" rel="stylesheet"  >
+  	<script src="assets/js/config.js"></script>
+	<script>  
+		var phoenixIsRTL = window.config.config.phoenixIsRTL;
+		if (phoenixIsRTL) {
+		  var linkDefault = document.getElementById('style-default');
+		  var userLinkDefault = document.getElementById('user-style-default');
+		  linkDefault.setAttribute('disabled', true);
+		  userLinkDefault.setAttribute('disabled', true);
+		  document.querySelector('html').setAttribute('dir', 'rtl');
+		} else {
+		  var linkRTL = document.getElementById('style-rtl');
+		  var userLinkRTL = document.getElementById('user-style-rtl');
+		  linkRTL.setAttribute('disabled', true);
+		  userLinkRTL.setAttribute('disabled', true);
+		}
+	</script>
+</head>
+<body>
+
+	<?php include 'navigations.php';?>
+	<div class="container content">
+		<div data-role="page" class="jqm-demos row">
+			<div role="main" class="pt-3 pb-5 mx-auto bg-white">
+				<div class="col-12 mb-5 text-center">
+					<span class="page-title mt-3 fw-bold">OPEN JOBS</span>
+				</div>
+				<div class="col-12 mb-2 text-center">
+					<div class="table-responsive">
+						<table class="table" id="tablejobs"  style="font-size: 12px;">
+							<thead>
+								<tr>
+									<th>JobNum</th> 
+									<th>Recipient</th>
+									<th>DueDate</th>
+									<th>Address</th>
+									<th>HiddenDate</th>
+								</tr>
+							</thead>
+							<tbody id="tbodyjobs">
+							</tbody>
+						</table> 
+					</div>
+				</div> 
+			</div>
+		</div>
+	</div>
+
+ 	<div class="modal fade" id="mcmodal" data-bs-backdrop="static" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+	  	<div class="modal-dialog">
+		    <div class="modal-content">
+		      	<div class="modal-header">
+			        <h5 class="modal-title" id="mcmodallabel"></h5>
+			        <button type="button" class="btn-close closemodal" data-bs-dismiss="modal" aria-label="Close"></button>
+		      	</div>
+		      	<div class="modal-body">
+
+		      	</div>
+			    <div class="modal-footer">
+			        <button type="button" class="btn btn-outline-secondary closemodal" data-bs-dismiss="modal">Close</button>
+			    </div>
+		    </div>
+	  	</div>
+	</div>
+
+    <script src="js/jquery.js"></script>
+
+    <script src="js/alasql.js"></script>
+    <script type="text/javascript" src="assets/js/jquery.dataTables.min.js"></script> 
+    <script type="text/javascript" src="js/jobscreen.js"></script> 
+    <script type="text/javascript" src="js/common.js?v=3"></script>
+
+	<script src="vendors/popper/popper.min.js"></script>
+	<script src="vendors/bootstrap/bootstrap.min.js"></script>
+	<script src="vendors/dayjs/dayjs.min.js"></script>
+	<script src="vendors/anchorjs/anchor.min.js"></script>
+	<script src="vendors/is/is.min.js"></script>
+	<script src="vendors/lodash/lodash.min.js"></script>
+	<script src="vendors/feather-icons/feather.min.js"></script>
+	<script src="assets/js/phoenix.js"></script>
+	<script src="assets/js/shared.js"></script>
+</body>
+
+</html>

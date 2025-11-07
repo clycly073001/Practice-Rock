@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rocketserve</title>
+    <link rel="stylesheet" href="css/jquery.mobile-1.4.5.min.css">
+    <link rel="stylesheet" href="css/jqm-demos.css"> 
+    <link rel="stylesheet" href="css/jqmobilecust.css">
+	
+    <link rel="manifest" href="manifest.webmanifest">
+    
+
+	<link href="css/bootstrap.min.css" rel="stylesheet" >
+	<link href="vendors/simplebar/simplebar.min.css" rel="stylesheet">
+	<link href="assets/css/theme-rtl.min.css" type="text/css" rel="stylesheet" id="style-rtl">
+	<link href="assets/css/theme.min.css" type="text/css" rel="stylesheet" id="style-default">
+	<link href="assets/css/user-rtl.min.css" type="text/css" rel="stylesheet" id="user-style-rtl">
+	<link href="assets/css/user.min.css" type="text/css" rel="stylesheet" id="user-style-default">
+  	<script src="assets/js/config.js"></script>
+	<script> 
+		var phoenixIsRTL = window.config.config.phoenixIsRTL;
+		if (phoenixIsRTL) {
+		  var linkDefault = document.getElementById('style-default');
+		  var userLinkDefault = document.getElementById('user-style-default');
+		  linkDefault.setAttribute('disabled', true);
+		  userLinkDefault.setAttribute('disabled', true);
+		  document.querySelector('html').setAttribute('dir', 'rtl');
+		} else {
+		  var linkRTL = document.getElementById('style-rtl');
+		  var userLinkRTL = document.getElementById('user-style-rtl');
+		  linkRTL.setAttribute('disabled', true);
+		  userLinkRTL.setAttribute('disabled', true);
+		}
+	</script>
+	<style type="text/css">
+		.select2-container--default .select2-selection--single .select2-selection__placeholder {
+		    color: #000000!important;
+		    font-size: 13px;
+		    font-weight: 500;
+		}
+		.select2-container--default .select2-selection--single .select2-selection__rendered {
+		    color:#444!important;
+		    line-height: 28px;
+		    padding-top: 14.5px !important;
+    		padding-left: 1em!important;
+    		font-weight: 500!important;
+    		font-size: 13px!important;
+		}
+		.select2-container--default .select2-selection--single {
+		    background-color: #fff!important;
+		    border: 1px solid #cbd0dd;
+		    border-radius: 4px;
+		    height: 45px!important;
+		}
+		.select2-container--default .select2-selection--single .select2-selection__arrow {
+		    height: 26px;
+		    position: absolute;
+		    top: 12px!important;
+		    right: 10px!important;
+		    width: 20px!important;
+		} 
+		.dark .select2-container--default .select2-selection--single .select2-selection__rendered {
+			background-color: #141824!important;
+			color: #9fa6bc!important; 
+		}
+		.dark .select2-container--default .select2-selection--single {
+			border: 1px solid #373e53!important;
+		}
+		.dark .select2-container--default .select2-selection--single .select2-selection__placeholder {
+		    color: #9fa6bc!important;
+		} 
+	</style>
+</head>
+<body>
+<?php include 'navigations.php';?>
+	<div class="container content">
+		<div data-role="page" class="jqm-demo row">
+			<div role="main" class="col-lg-6 pt-3 pb-5 mx-auto bg-white">
+				<form action="javascript:void(0);" method="post" >
+					<div clsas="row">
+						<div class="col-12 mb-7 text-center">
+							<span class="page-title mt-3 fw-bold">COMPLETE JOB</span>
+						</div>
+						<div class="col-12 mb-2" data-demo-html="true">
+							<span id="seladdr" name="seladdr"></span>
+						</div> 
+						<div class="col-12 mb-2">
+							<div class="form-floating">
+			            		<input class="form-control"  id="datetxt" type="text" placeholder="DATE" name="datetxt" autocomplete="off" />
+			            		<label for="datetxt">DATE</label>
+			            	</div>
+						</div> 
+						<div class="col-12 mb-2">
+							<div class="form-floating">
+			            		<input class="form-control"  id="timetxt" type="time" placeholder="TIME" name="timetxt" autocomplete="off" />
+			            		<label for="timetxt">TIME</label>
+			            	</div>
+						</div> 
+						<div class="col-12 mb-2">
+							<div class="form-floating">
+		                        <select class="form-select form-control-sm" name="how" id="how" data-native-menu="false">
+		                           	<option value="">Select How</option> 
+		                        </select>
+	                        	<label for="how">Select How</label>
+                    		</div>
+			            </div> 
+						<div class="col-12 mb-2">
+							<div class="form-floating">
+			            		<input class="form-control" id="leftwith" type="text" placeholder="Left With" name="leftwith" autocomplete="off" />
+			            		<label for="leftwith">Left With</label>
+			            	</div> 
+						</div> 
+						<div class="col-12 mb-2"> 
+							<div class="form-floating">
+		                        <select class="form-select form-control-sm" name="title" id="title" data-native-menu="false">
+		                           	<option value="">Select Title</option>
+		                        </select>  
+		                        <label for="sex" class="fortitle">Select Title</label>
+		                    </div>
+						</div> 
+
+						<div class="col-12 mb-2">
+							<div class="form-floating">
+		                        <select class="form-select form-control-sm" name="sex" id="sex" data-native-menu="false">
+		                           	<option value="">Select Sex</option>
+		                        </select>
+	                        	<label for="sex">Select Sex</label>
+                    		</div>
+						</div> 
+						<div class="col-12 mb-2">
+							<div class="form-floating">
+		                        <select class="form-select form-control-sm" name="skin" id="skin" data-native-menu="false">
+		                           	<option value="">Select Skin</option>
+		                        </select>
+	                        	<label for="skin">Select Skin</label>
+                    		</div>
+						</div> 
+						<div class="col-12 mb-2">
+							<div class="form-floating">
+		                        <select class="form-select form-control-sm" name="hair" id="hair" data-native-menu="false">
+		                           	<option value="">Select Hair</option>
+		                        </select>
+	                        	<label for="hair">Select Hair</label>
+                    		</div>
+						</div> 
+						<div class="col-12 mb-2">
+							<div class="form-floating">
+		                        <select class="form-select form-control-sm" name="height" id="height" data-native-menu="false">
+		                           	<option value="">Select Height</option>
+		                        </select>
+	                        	<label for="height">Select Height</label>
+                    		</div>
+						</div> 
+						<div class="col-12 mb-2">
+							<div class="form-floating">
+		                        <select class="form-select form-control-sm" name="weight" id="weight" data-native-menu="false">
+		                           	<option value="">Select Weight</option>
+		                        </select>
+	                        	<label for="weight">Select Weight</label>
+                    		</div> 
+						</div> 
+						<div class="col-12 mb-2">
+							<div class="form-floating">
+			            		<input class="form-control" id="age" type="text" placeholder="AGE" name="age" autocomplete="off" />
+			            		<label for="age">AGE</label>
+			            	</div> 
+						</div> 
+						<div class="col-12 mb-2">
+							<div class="form-floating">
+			            		<input class="form-control" id="other" type="text" placeholder="Other" name="other" autocomplete="off" />
+			            		<label for="other">Other</label>
+			            	</div> 
+						</div> 
+						<div class="col-12 mb-2">
+							<div class="form-floating">
+		                        <select class="form-select form-control-sm" name="married" id="married" data-native-menu="false">
+		                           	<option value="">Select Married</option>
+									<option value="0">BLANK</option>
+									<option value="1">YES</option>
+									<option value="2">NO</option>
+									<option value="3">REFUSED</option>
+									<option value="4">UNABLE TO OBTAIN</option>
+		                        </select>
+	                        	<label for="married">Select Married</label>
+                    		</div>
+						</div> 
+						<div class="col-12 mb-2">
+							<div class="form-floating">
+		                        <select class="form-select form-control-sm" name="military" id="military" data-native-menu="false">
+		                           	<option value="">Select Military</option>
+									<option value="0">BLANK</option>
+									<option value="1">YES</option>
+									<option value="2">NO</option>
+									<option value="3">REFUSED</option>
+									<option value="4">UNABLE TO OBTAIN</option>
+		                        </select>
+	                        	<label for="military">Select Military</label>
+                    		</div>
+						</div> 
+						<div class="col-12 mb-2">
+							<div class="form-floating">
+		                        <select class="form-select form-control-sm" name="addlcomments1" id="addlcomments1" data-native-menu="false">
+		                           	<option value="">Select Comment</option>
+		                        </select>
+	                        	<label for="addlcomments1">Select Comment</label>
+                    		</div>
+						</div> 
+						<div class="col-12 mb-2">
+							<label for="addlcomments">Comments (Required)</label>
+							<textarea type="text" name="addlcomments" id="addlcomments" rows="5" class="txtareacl w-100"></textarea>
+						</div> 
+						<div class="col-12 mb-2">
+							<div class="form-floating">
+		                        <select class="form-select form-control-sm" name="property" id="property" data-native-menu="false">
+		                           	<option value="">Select Property</option>
+		                        </select>
+	                        	<label for="property">Select Property</label>
+                    		</div> 
+						</div> 
+						<div class="col-12" data-demo-html="true">
+							<div class="text-center">
+								<fieldset data-role="controlgroup" data-type="horizontal">
+									<button type="button" class="btn btn-outline-primary" id="complete" name="complete">Submit</button> 
+									<button type="button" class="btn btn-outline-danger" id="toqueue" name="toqueue">To Queue</button>
+								</fieldset>
+							</div> 
+						</div> 
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+<!-- <div data-role="page" class="jqm-demos pop-bg-show"> 
+	<a href="#leftpanel3" class="ui-btn ui-shadow ui-corner-all ui-btn-inline ui-mini"><img class="h-8 w-auto" src="assets/images/logo.png" alt="Workflow" /></a> 
+	<div data-role="panel" id="leftpanel3" data-position="left" data-display="overlay" data-theme="a"> 
+        <ul>
+			<li><a href="javascript:void(0);" id="homel" name="homel">Home</a></li>
+			<li><a href="javascript:void(0);" id="agl" name="agl">Agencies</a></li>
+			<li><a href="javascript:void(0);" id="jobql" name="jobql">Manage Queue</a></li>
+			<li><a href="javascript:void(0);" id="gall" name="gall">Temp Image Queue</a></li> 
+			<li><a href="javascript:void(0);" id="clrdb" name="clrdb">Clean Database</a></li>
+			<li><a href="javascript:void(0);" id="clrstrg" name="clrstrg">Clear Storage</a></li>
+			<li><a href="#demo-links" data-rel="close" class="ui-btn ui-shadow ui-corner-all ui-btn-a ui-icon-delete ui-btn-icon-left ui-btn-inline">Close panel</a></li>
+		 </ul> 
+	</div>  
+    <div role="main" class="ui-content jqm-content">
+		<form action="javascript:void(0);" method="post" >
+	        <h1>Complete Job</h1> 
+			<div data-demo-html="true">
+				<span id="seladdr" name="seladdr"></span>
+			</div> 
+			<div class="ui-field-contain">
+				<label for="datetxt">Date</label>
+				<input type="text" name="datetxt" id="datetxt"/>
+			</div> 
+			<div class="ui-field-contain">
+				<label for="timetxt">Time</label>
+				<input type="time" name="timetxt" id="timetxt"/>
+			</div> 
+			<div data-demo-html="true">
+				<div class="ui-field-contain">
+					<label for="select-how">Select How</label>
+					<select name="how" id="how" data-native-menu="false">
+						<option value="">Select How</option> 
+					</select>
+	            </div> 
+				<div class="ui-field-contain">
+					<label for="leftwith">Left With</label>
+					<input type="text" name="leftwith" id="leftwith"/>
+				</div> 
+				<div class="ui-field-contain">
+					<label for="select-title">Select Title</label>
+					<select name="title" id="title" data-native-menu="false">
+						<option value="">Select Title</option>
+					</select>
+				</div> 
+				<div class="ui-field-contain">
+					<label for="select-married">Select Married</label>
+					<select name="married" id="married" data-native-menu="false">
+						<option value="">Select Married</option>
+						<option value="0">BLANK</option>
+						<option value="1">YES</option>
+						<option value="2">NO</option>
+						<option value="3">REFUSED</option>
+						<option value="4">UNABLE TO OBTAIN</option>
+					</select>
+				</div> 
+				<div class="ui-field-contain">
+					<label for="select-military">Select Military</label>
+					<select name="military" id="military" data-native-menu="false">
+						<option value="">Select Military</option>
+						<option value="0">BLANK</option>
+						<option value="1">YES</option>
+						<option value="2">NO</option>
+						<option value="3">REFUSED</option>
+						<option value="4">UNABLE TO OBTAIN</option>
+					</select>
+				</div> 
+				<div class="ui-field-contain">
+					<label for="select-addlcomments1">Select Comment</label>
+					<select name="addlcomments1" id="addlcomments1" data-native-menu="false" >
+						<option value="">Select Comment</option>
+					</select>
+				</div> 
+				<div class="ui-field-contain">
+					<label for="leftwith">Comments (Required)</label>
+					<textarea type="text" name="addlcomments" id="addlcomments" rows="5" class="txtareacl"></textarea>
+				</div> 
+				<div class="ui-field-contain">
+					<label for="select-sex">Select Sex</label>
+					<select name="sex" id="sex" data-native-menu="false">
+						<option value="">Select Sex</option>
+					</select>
+				</div> 
+				<div class="ui-field-contain">
+					<label for="select-skin">Select Skin</label>
+					<select name="skin" id="skin" data-native-menu="false">
+						<option value="">Select Skin</option>
+					</select>
+				</div> 
+				<div class="ui-field-contain">
+					<label for="select-hair">Select Hair</label>
+					<select name="hair" id="hair" data-native-menu="false">
+						<option value="">Select Hair</option>
+					</select>
+				</div> 
+				<div class="ui-field-contain">
+					<label for="select-height">Select Height</label>
+					<select name="height" id="height" data-native-menu="false">
+						<option value="">Select Height</option>
+					</select>
+				</div> 
+				<div class="ui-field-contain">
+					<label for="select-weight">Select Weight</label>
+					<select name="weight" id="weight" data-native-menu="false">
+						<option value="">Select Weight</option>
+					</select>
+				</div> 
+				<div class="ui-field-contain">
+					<label for="age">Age</label>
+					<input type="text" name="age" id="age"/>
+				</div> 
+				<div class="ui-field-contain">
+					<label for="other">Other</label>
+					<input type="text" name="other" id="other"/>
+				</div> 
+				<div class="ui-field-contain">
+					<label for="select-property">Select Property</label>
+					<select name="property" id="property" data-native-menu="false">
+						<option value="">Select Property</option>
+					</select>
+				</div> 
+			</div> 
+			<div data-demo-html="true">
+				<div class="ui-field-contain">
+					<fieldset data-role="controlgroup" data-type="horizontal">
+						<button type="button" class="" id="complete" name="complete">Submit</button> 
+						<button type="button" class="" id="toqueue" name="toqueue">To Queue</button>
+					</fieldset>
+				</div> 
+			</div> 
+		</form>
+	</div>
+</div> -->
+	<script src="js/jquery.js"></script>
+	<script src="newstuff/index1.js"></script>
+	<!-- <script src="js/jquery.mobile-1.4.5.js"></script> -->
+
+
+    <script src="vendors/popper/popper.min.js"></script>
+	<script src="vendors/bootstrap/bootstrap.min.js"></script>
+	<link href="assets/css/select2.min.css" rel="stylesheet" />
+	<script src="assets/js/select2.min.js"></script>
+	<script src="vendors/dayjs/dayjs.min.js"></script>
+	<script src="vendors/anchorjs/anchor.min.js"></script>
+	<script src="vendors/is/is.min.js"></script>
+	<script src="vendors/lodash/lodash.min.js"></script>
+	<script src="vendors/fontawesome/all.min.js"></script>
+	<script src="vendors/feather-icons/feather.min.js"></script>
+	<script src="assets/js/phoenix.js"></script>
+	<script src="assets/js/shared.js"></script>
+
+	<script src="js/alasql.js"></script>
+    <script type="text/javascript" src="js/complete.page.js"></script>
+    <script type="text/javascript" src="js/common.js"></script>
+</body>
+</html>

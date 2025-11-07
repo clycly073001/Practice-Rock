@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<!-- LdmaxMobile - Interface design by Brihat Innovatives based on MIT licensed Skel Baseline -->
+<!--<html manifest="manifest.appcache">-->
+<html>
+
+<head>
+    <title>Loyalpuppy Offline App</title>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, maximum-scale=1.0">
+    <link rel="stylesheet" href="css/jquery.mobile-1.4.5.min.css">
+    <link rel="stylesheet" href="css/jqm-demos.css"> 
+    
+	<link rel="icon" href="" type="image/gif" sizes="32x32">
+	
+    <!-- CUSTOM CSS -->
+    <link rel="stylesheet" href="css/jqmobilecust.css">
+	<link rel="stylesheet" href="css/notifications.css">
+	
+    <link rel="manifest" href="manifest.webmanifest">
+	<script type="text/javascript" src="js/pwacompat.min.js"></script>
+
+</head>
+
+<body>
+<div data-role="page" class="jqm-demos">
+
+	<!-- /header -->
+	<div style="float:left">
+		<a href="#leftpanel3" class="ui-btn ui-shadow ui-corner-all ui-btn-inline ui-mini"><img class="h-8 w-auto" src="assets/images/logo.png" alt="Workflow" /></a>
+		
+		</div>
+	<div align="right">
+		<button id="hrefresh" name="hrefresh" data-theme="a" type="button" data-mini="false" data-inline="true" >v5.063180</button>
+	</div>
+	<!-- leftpanel3  -->
+	<div data-role="panel" id="leftpanel3" data-position="left" data-display="overlay" data-theme="a">
+
+		<ul>
+			<li><a href="javascript:void(0);" id="homel" name="homel">Home</a></li>
+			<li><a href="javascript:void(0);" id="agl" name="agl">Agencies</a></li>
+			<li><a href="javascript:void(0);" id="jobql" name="jobql">Manage Queue</a></li>
+			<li><a href="javascript:void(0);" id="msgsl" name="msgsl">Manage Messages</a></li>
+			<li><a href="javascript:void(0);" id="gall" name="gall">Temp Image Queue</a></li>
+			<li><a href="javascript:void(0);" id="clearimg" name="clearimg">Clear Image Queue</a></li>
+			<li><a href="javascript:void(0);" id="clrdb" name="clrdb">Clean Database</a></li>
+			<li><a href="javascript:void(0);" id="clrstrg" name="clrstrg">Clear Storage</a></li>
+			<li><a href="#demo-links" data-rel="close" class="ui-btn ui-shadow ui-corner-all ui-btn-a ui-icon-delete ui-btn-icon-left ui-btn-inline">Close panel</a></li>
+		 </ul>
+		
+	</div><!-- /leftpanel3 -->
+	<br/>
+	<!-- End header -->
+	
+	<div role="main" class="ui-content jqm-content">
+		<div data-demo-html="true">
+			<span id="tempalert" name="tempalert" style="color:red; font-size:13px;"></span>
+			<br/>
+			<span id="lstorsp" name="lstorsp"></span>
+		</div>
+		
+		<div data-demo-html="true">
+			<div class="ui-field-contain">
+				<label for="select-agencydrop">Select Agency</label>
+				<fieldset data-role="controlgroup" data-type="horizontal">
+					<select name="agencydrop" id="agencydrop" data-native-menu="false">
+						<option value="">Select Agency</option>
+						
+					</select>
+					<button type="button" class="" id="download" name="download">Download Jobs</button> 
+				</fieldset>
+            </div>
+                        
+        </div>
+		
+		<div data-demo-html="true">
+			<p id="gpserr" name="gpserr" style="color:red;"></p>
+			<div class="ui-field-contain">
+				<div class="canvasdiv ">
+	                            
+                    <canvas id="canvas"></canvas>
+                </div>
+			</div>
+		</div>
+		
+		<div data-demo-html="true">
+			<div class="ui-field-contain">
+				<div class="fileUpload button special fit">
+					<span>Take Photo</span>
+					<input id="TakePic" name="TakePic" type="file" accept="image/*;capture=camera" capture class="upload" />
+				</div>
+				<!--<fieldset data-role="controlgroup" data-type="horizontal">
+					<button type="button" class="" id="oldPhoto" name="oldPhoto">
+					<img class="" src="assets/images/upload.png" alt="">Upload Photo</button>
+				</fieldset>-->
+			</div>
+			
+			<div class="ui-field-contain">
+				<div class="fileUpload button special fit">
+					<span>Upload Photo From File System</span>
+					<input type="file" class="upload" id="upPhoto" name="upPhoto" multiple="multiple" accept="image/*" />
+				</div>
+			</div>
+			
+			<!--<div class="ui-field-contain">
+					<button type="button" class="" id="clearimg" name="clearimg" >Image Clear To Free up Space</button>
+			</div>-->
+
+		</div>  
+
+		<div data-demo-html="true">
+			<div class="ui-field-contain">
+				<label for="select-jobbatch">Search / Select BatchID</label>
+				<select name="jobbatch" id="jobbatch" data-native-menu="false" >
+					<option value="">Search / Select BatchID</option>					
+				</select>
+				<button type="button" class="" id="barscan" name="barscan">
+				<img class="flex" src="assets/images/barcode-icon-18-32.png" alt=""></button>
+				
+            </div>
+                        
+        </div>
+		
+		<div data-demo-html="true" data-demo-js="true" data-demo-css="true">
+		<form>
+			<div class="ui-field-contain">
+			
+				<label for="select-joblist" class="">Job List</label>
+                        
+				<select class="filterable-select" id="joblist" name="joblist" data-native-menu="false">
+				<option value="">Search/Select Jobs</option>
+				</select>
+			
+            </div>
+		</form>
+			<div class="ui-field-contain">
+				<textarea type="text" name="jobsel" id="jobsel" rows="5" class="txtareacl" ></textarea>
+			</div>
+                        
+        </div>
+		
+		<div data-demo-html="true">
+			<div class="ui-field-contain">
+				<fieldset data-role="controlgroup" data-type="horizontal">
+					<button type="button" class="" id="attempt" name="attempt">Attempt</button>
+					<button type="button" class="" id="complete" name="complete">Complete</button>
+				</fieldset>
+			</div>
+
+		</div>   
+		         
+
+    </div>
+</div>
+	
+	<script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('sw.js').then(function (registration) {
+                    // Registration was successful
+                    console.log('ServiceWorker registration successful with scope: ', registration.scope);
+					console.log(registration);
+					hrefresh.onclick = function() {
+					  registration.update();
+					  location.reload();
+					}
+					
+					const subscription = registration.pushManager.
+					subscribe({
+					userVisibleOnly: true,
+					applicationServerKey: 'BGD8VZNuMrVQst5yBqzcbq-QXuoNobQTZB5-2S_MkJP76eSmMpcJprnJesb7z5MR8z2LERVsRz0by4goAWBYoj8'
+					}); 
+					console.log(subscription);
+					
+                }, function (err) {
+                    // registration failed :(
+                    console.log('ServiceWorker registration failed: ', err);
+                });
+            });
+	}
+
+	document.getElementById('hrefresh').addEventListener('click', async function unregisterAndClearCaches() {
+  		const registrations = await navigator.serviceWorker.getRegistrations();
+  		const unregisterPromises = registrations.map(registration => registration.unregister());
+
+  		const allCaches = await caches.keys();
+  		const cacheDeletionPromises = allCaches.map(cache => caches.delete(cache));
+
+  		await Promise.all([...unregisterPromises, ...cacheDeletionPromises]);
+
+		location.reload();
+	    })
+    </script>
+	
+	<script src="js/jquery.js"></script>
+	<script src="newstuff/index1.js"></script>
+	<script src="js/jquery.mobile-1.4.5.js"></script>
+	<script src="js/filterdrop1.js"></script>
+	<script type="text/javascript" src="js/piexif.js"></script>
+    <script src="js/alasql.js"></script>
+	<script type="text/javascript" src="js/download.js"></script>
+	
+	<script src="js/notifications_un.js"></script>
+	<script type="module" src="js/firebase-app-compat.js"></script>
+	
+	<!--<script src="https://www.gstatic.com/firebasejs/8.2.6/firebase-app.js"></script>-->
+	
+	<script type="module" src="js/firebase-messaging-compat.js"></script>
+	<script type="module" src="js/firebase-analytics-compat.js"></script>
+	
+    <script type="text/javascript" src="js/index.page.js"></script>
+	<script type="text/javascript" src="js/common.js"></script>
+	
+	<script type="module">
+	
+	//import firebase from "./js/firebase-app-compat.js";
+	//import "./js/firebase-messaging-compat.js";
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  var firebaseConfig = {
+	apiKey: "AIzaSyDrimMFtLjbaOfE9nv-MldE7G0wJuVbLms",
+	authDomain: "dcaapp-726c6.firebaseapp.com",
+	projectId: "dcaapp-726c6",
+	storageBucket: "dcaapp-726c6.appspot.com",
+	messagingSenderId: "924549857848",
+	appId: "1:924549857848:web:ec2f9c4541491c6889dccd"
+  };
+  // Initialize Firebase
+const app = firebase.initializeApp(firebaseConfig);
+
+
+// Initialize Firebase Cloud Messaging and get a reference to the service
+const messaging = firebase.messaging();
+
+  // IDs of divs that display registration token UI or request permission UI.
+  const tokenDivId = 'token_div';
+  const permissionDivId = 'permission_div';
+
+
+  // Handle incoming messages. Called when:
+  // - a message is received while the app has focus
+  // - the user clicks on an app notification created by a service worker
+  //   `messaging.onBackgroundMessage` handler.
+  messaging.onMessage((payload) => {
+    console.log('Message received. ', payload);
+	//console.log(payload.notification.title);
+    // Update the UI to include the received message.
+    appendMessage(payload);
+  });
+	
+	function resetUI() {
+    clearMessages();
+    showToken('loading...');
+    // Get registration token. Initially this makes a network call, once retrieved
+    // subsequent calls to getToken will return from cache.
+    messaging.getToken({vapidKey: 'BGD8VZNuMrVQst5yBqzcbq-QXuoNobQTZB5-2S_MkJP76eSmMpcJprnJesb7z5MR8z2LERVsRz0by4goAWBYoj8'}).then((currentToken) => {
+      if (currentToken) {
+		var fireres = alasql("SELECT count(*) as firecnt FROM fireparam");
+		if(paramres[0]['firecnt']>0)
+		{
+			alasql("Update fireparam set currentToken='"+currentToken+"' where fireprid=1");
+		}
+		else
+		{
+			alasql("INSERT INTO fireparam (currentToken) VALUES ('"+currentToken+"')");
+		}
+		var agncyres = alasql("SELECT * FROM login ");
+		console.log(agncyres);
+		/*for(var a=0;a<agncyres.length;a++)
+		{
+			var username = agncyres[a]['username'];
+			var password = agncyres[a]['password'];
+			var loc = agncyres[a]['dlocation'];
+			var usessl = agncyres[a]['usessl'];*/
+		
+			//sendTokenToServer(currentToken,username,password,loc,usessl);
+			sendTokenToServer(currentToken);
+			updateUIForPushEnabled(currentToken);
+		//}
+		
+      } else {
+        // Show permission request.
+        console.log('No registration token available. Request permission to generate one.');
+        // Show permission UI.
+        updateUIForPushPermissionRequired();
+        setTokenSentToServer(false);
+      }
+    }).catch((err) => {
+      console.log('An error occurred while retrieving token. ', err);
+      showToken('Error retrieving registration token. ', err);
+      setTokenSentToServer(false);
+    });
+  }
+
+
+  function showToken(currentToken) {
+    // Show token in console and UI.
+    /*const tokenElement = document.querySelector('#token');
+    tokenElement.textContent = currentToken;*/
+  }
+
+  // Send the registration token your application server, so that it can:
+  // - send messages back to this app
+  // - subscribe/unsubscribe the token from topics
+  //function sendTokenToServer(currentToken,username,password,loc,usessl) {
+function sendTokenToServer(currentToken) {
+    if (!isTokenSentToServer()) {
+		console.log('Sending token to server...');
+		// TODO(developer): Send the current token to your server.
+		setTokenSentToServer(true);	
+    } else {
+      console.log('Token already sent to server so won\'t send it again ' +
+          'unless it changes');
+    }
+	
+	var agncyres = alasql("SELECT * FROM login ");
+	console.log(agncyres);
+	
+	for(var a=0;a<agncyres.length;a++)
+	{
+		var agencyid = agncyres[a]['agencyid'];
+		var username = agncyres[a]['username'];
+		var password = agncyres[a]['password'];
+		var loc = agncyres[a]['dlocation'];
+		var usessl = agncyres[a]['usessl'];
+	
+		$.ajax({
+			type: 'POST',
+			url: "transpushnew.php",
+			data: {currentToken:currentToken,username:username,password:password,agencyid:agencyid,loc:loc,usessl:usessl},
+			success: function(resultData) 
+			{ 
+				//console.log(resultData);
+				//alert("Save Complete") 
+			}
+		});
+	}
+}
+
+  function isTokenSentToServer() {
+    return window.localStorage.getItem('sentToServer') === '1';
+  }
+
+  function setTokenSentToServer(sent) {
+    window.localStorage.setItem('sentToServer', sent ? '1' : '0');
+  }
+
+  function showHideDiv(divId, show) {
+    /*const div = document.querySelector('#' + divId);
+    if (show) {
+      div.style = 'display: visible';
+    } else {
+      div.style = 'display: none';
+    }*/
+  }
+
+  function requestPermission() {
+    console.log('Requesting permission...');
+    Notification.requestPermission().then((permission) => {
+      if (permission === 'granted') {
+        console.log('Notification permission granted.');
+        // TODO(developer): Retrieve a registration token for use with FCM.
+        // In many cases once an app has been granted notification permission,
+        // it should update its UI reflecting this.
+		
+        resetUI();
+      } else {
+        console.log('Unable to get permission to notify.');
+      }
+    });
+  }
+
+  function deleteToken() {
+    // Delete registration token.
+    messaging.getToken().then((currentToken) => {
+      messaging.deleteToken(currentToken).then(() => {
+        console.log('Token deleted.');
+        setTokenSentToServer(false);
+        // Once token is deleted update UI.
+        resetUI();
+      }).catch((err) => {
+        console.log('Unable to delete token. ', err);
+      });
+    }).catch((err) => {
+      console.log('Error retrieving registration token. ', err);
+      showToken('Error retrieving registration token. ', err);
+    });
+  }
+
+  // Add a message to the messages element.
+  function appendMessage(payload) {
+    /*const messagesElement = document.querySelector('#messages');
+    const dataHeaderElement = document.createElement('h5');
+    const dataElement = document.createElement('pre');
+    dataElement.style = 'overflow-x:hidden;';
+    dataHeaderElement.textContent = 'Received message:';
+    dataElement.textContent = JSON.stringify(payload, null, 2);
+    messagesElement.appendChild(dataHeaderElement);
+    messagesElement.appendChild(dataElement);*/
+	
+	/*window.createNotification({
+		// close on click
+		closeOnClick: false,
+		// displays close button
+		displayCloseButton: true,
+		// nfc-top-left
+		// nfc-bottom-right
+		// nfc-bottom-left
+		positionClass: 'nfc-top-left',
+		// callback
+		onclick: true,
+		// timeout in milliseconds
+		showDuration: 6500,
+		// success, info, warning, error, and none
+		theme: 'none'
+		})({
+			title: payload.notification.title,
+			message: payload.notification.body,
+			requireInteraction: true
+		});*/
+		
+		/*payload.notification.onclick = function(){
+			alert("here");
+		};*/
+		
+		
+		/*var notification = new Notification(payload.notification.title, {               
+            body: payload.notification.body,
+            requireInteraction: true     
+        });
+        notification.addEventListener("click", function (event) {
+            alert("onClick!");
+            event.preventDefault(); 
+            console.log('Notification clicked.');
+        } )
+        notification.addEventListener("close", function (event) {
+            alert("onClose!");
+            event.preventDefault(); 
+            console.log('Notification clicked.');
+        } )*/
+		
+		//console.log(payload.data.msgid);
+		
+		var agencyres = alasql("SELECT * FROM login where agencyid='"+payload.data.agencyid+"'");
+		//console.log(agencyres);
+		var username = agencyres[0]['username'];
+		var password = agencyres[0]['password'];
+		var loc = agencyres[0]['dlocation'];
+		var usessl = agencyres[0]['usessl'];
+		
+		//alert(payload.data.casenumber)
+		if(payload.data.casenumber && payload.data.casenumber!="" && payload.data.casenumber!="undefind")
+		{
+		window.createNotification({
+		// close on click
+		closeOnClick: false,
+		// displays close button
+		displayCloseButton: true,
+		// nfc-top-left
+		// nfc-bottom-right
+		// nfc-bottom-left
+		positionClass: 'nfc-top-left',
+		// callback
+		onclick: function (event) {
+            //alert(payload.data.msgid);
+            event.preventDefault(); 
+            console.log('Notification clicked.');
+			
+			/*$("#popup").css({
+				'position': 'absolute',
+					'left': $(this).offset().left,
+					'top': $(this).offset().top + $(this).height() + 5
+			}).show("slow").delay(3000).hide("slow");*/
+			var jbnum = payload.data.jobnumber;
+			if(jbnum>0)
+			{
+				var jbmsg = " and For Jobnumber: "+jbnum;
+			}
+			else
+			{
+				var jbmsg = "";
+			}
+			/*var w = window.open("", "Reply Message", "width=300, height=140, scrollbars=yes");
+			var $w = $(w.document.body);
+			$w.html("<b>Reply message</b> <br/>For Casenumber: "+payload.data.casenumber+jbmsg+"<br/><textarea cols='35' rows='3'></textarea><br/><br/><input type='submit' name='sndmsg' id='sndmsg' value='Send Message' />");*/
+        },
+		// timeout in milliseconds
+		showDuration: 29500,
+		// success, info, warning, error, and none
+		theme: 'none'
+		})({
+			title: payload.notification.title,
+			message: payload.notification.body,
+			casenumber: payload.data.casenumber,
+			jobnumber: payload.data.jobnumber,
+			agencyid: payload.data.agencyid,
+			msgid: payload.data.msgid,
+			username: username,
+			password: password,
+			loc: loc,
+			usessl: usessl,
+			ms: payload.data.ms,
+			requireInteraction: true
+		});
+  
+		}
+		
+  }
+
+  // Clear the messages element of all children.
+  function clearMessages() {
+    /*const messagesElement = document.querySelector('#messages');
+    while (messagesElement.hasChildNodes()) {
+      messagesElement.removeChild(messagesElement.lastChild);
+    }*/
+  }
+
+  function updateUIForPushEnabled(currentToken) {
+    showHideDiv(tokenDivId, true);
+    showHideDiv(permissionDivId, false);
+    showToken(currentToken);
+  }
+
+  function updateUIForPushPermissionRequired() {
+    showHideDiv(tokenDivId, false);
+    showHideDiv(permissionDivId, true);
+  }
+
+	resetUI();
+  
+	var ajax_call = function() {
+		console.log("Checking for new messages after 5 minutes");
+		resetUI();
+	};
+
+	var interval = 1000 * 60 * 5; // where X is your every X minutes
+
+	setInterval(ajax_call, interval);
+  
+  
+  /*self.addEventListener('notificationclick', function(event) {
+  console.log('On notification click: ', event.notification.tag);
+  event.notification.close();
+
+  // This looks to see if the current is already open and
+  // focuses if it is
+  event.waitUntil(clients.matchAll({
+    type: "window"
+  }).then(function(clientList) {
+    for (var i = 0; i < clientList.length; i++) {
+      var client = clientList[i];
+      if (client.url == '/' && 'focus' in client)
+        return client.focus();
+    }
+    if (clients.openWindow)
+      return clients.openWindow('/');
+  }));
+}); */
+
+/* notification.addEventListener('click', () => {
+        alert("here");
+    }); */
+  
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+    <title>Rocketserve Offline App</title>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, maximum-scale=1.0">
+    <link rel="stylesheet" href="css/jquery.mobile-1.4.5.min.css">
+    <link rel="stylesheet" href="css/jqm-demos.css"> 
+    
+	<link rel="icon" href="" type="image/gif" sizes="32x32">
+	
+    <!-- CUSTOM CSS -->
+    <link rel="stylesheet" href="css/jqmobilecust.css">
+	<link rel="stylesheet" href="css/notifications.css">
+	
+    <link rel="manifest" href="manifest.webmanifest">
+	<script type="text/javascript" src="js/pwacompat.min.js"></script>
+
+
+	<link href="css/bootstrap.min.css" rel="stylesheet" >
+	<link href="vendors/simplebar/simplebar.min.css" rel="stylesheet">
+	<link href="assets/css/theme-rtl.min.css" type="text/css" rel="stylesheet" id="style-rtl">
+	<link href="assets/css/theme.min.css" type="text/css" rel="stylesheet" id="style-default">
+	<link href="assets/css/user-rtl.min.css" type="text/css" rel="stylesheet" id="user-style-rtl">
+	<link href="assets/css/user.min.css" type="text/css" rel="stylesheet" id="user-style-default">
+
+	<link href="assets/css/tom-select.css"  rel="stylesheet"  >
+  	<script src="assets/js/config.js"></script>
+
+  	<link href="assets/css/mapquest-maps.css" type="text/css" rel="stylesheet"/>
+ 	<link rel="stylesheet" href="assets/css/leaflet.css" /> 
+	<script> 
+		var phoenixIsRTL = window.config.config.phoenixIsRTL;
+		if (phoenixIsRTL) {
+		  var linkDefault = document.getElementById('style-default');
+		  var userLinkDefault = document.getElementById('user-style-default');
+		  linkDefault.setAttribute('disabled', true);
+		  userLinkDefault.setAttribute('disabled', true);
+		  document.querySelector('html').setAttribute('dir', 'rtl');
+		} else {
+		  var linkRTL = document.getElementById('style-rtl');
+		  var userLinkRTL = document.getElementById('user-style-rtl');
+		  linkRTL.setAttribute('disabled', true);
+		  userLinkRTL.setAttribute('disabled', true);
+		}
+	</script>
+  <style>
+    #map  {
+      width: 100%;
+      height: 90vh; 
+    }  
+	.leaflet-control-locate a .leaflet-control-locate-location-arrow {    margin: 5px!important;}
+
+  </style>
+
+</head>
+
+<body>
+	<?php include 'navigations.php';?>
+
+	<div class="container content">
+		<div data-role="page" class="jqm-demo row">  
+			<div id="map"></div> 
+		</div>	
+	<div class="modal fade" id="mcmodal" data-bs-backdrop="static" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+	  	<div class="modal-dialog">
+		    <div class="modal-content">
+		      	<div class="modal-header">
+			        <h5 class="modal-title" id="mcmodallabel"></h5>
+			        <button type="button" class="btn-close closemodal" data-bs-dismiss="modal" aria-label="Close"></button>
+		      	</div>
+		      	<div class="modal-body">
+
+		      	</div>
+			    <div class="modal-footer">
+			        <button type="button" class="btn btn-outline-secondary closemodal" data-bs-dismiss="modal">Close</button>
+			    </div>
+		    </div>
+	  	</div>
+	</div> 
+
+	<script src="js/jquery.js"></script> 
+	<script src="assets/js/leaflet.js"></script>
+	<script src="assets/js/mapquest-maps.js"></script> 
+	<link rel="stylesheet" href="assets/css/L.Control.Locate.min.css" />
+	<script src="assets/js/L.Control.Locate.min.js"></script>
+    <script src="js/alasql.js"></script>  
+    <script src="js/map.js"></script>  
+    <!-- <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAm7dOczQGzjnjzuFtXim72-eZ6xRa7nnE&callback=initMap" async defer></script> -->
+    <script type="text/javascript" src="js/common.js"></script>
+
+	<script src="vendors/popper/popper.min.js"></script>
+	<script src="vendors/bootstrap/bootstrap.min.js"></script>
+	<script src="vendors/dayjs/dayjs.min.js"></script>
+	<script src="vendors/anchorjs/anchor.min.js"></script>
+	<script src="vendors/is/is.min.js"></script>
+	<script src="vendors/lodash/lodash.min.js"></script>
+	<script src="vendors/feather-icons/feather.min.js"></script>
+	
+	<script src="assets/js/phoenix.js"></script>
+	<script src="assets/js/shared.js"></script>
+
+</body>
+
+</html>

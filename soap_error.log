@@ -1,0 +1,59 @@
+SoapFault Object
+(
+    [message:protected] => looks like we got no XML document
+    [string:Exception:private] => 
+    [code:protected] => 0
+    [file:protected] => /localssd/rocketapp/translate.php
+    [line:protected] => 89
+    [trace:Exception:private] => Array
+        (
+            [0] => Array
+                (
+                    [file] => /localssd/rocketapp/translate.php
+                    [line] => 89
+                    [function] => __call
+                    [class] => SoapClient
+                    [type] => ->
+                    [args] => Array
+                        (
+                            [0] => downloadQueue
+                            [1] => Array
+                                (
+                                    [0] => <?xml version="1.0" ?>
+			<auth>
+			  <username>CHERYL1</username>
+			  <password>PAUL1</password>
+			  <ownerid>RESILIENT</ownerid>
+			</auth>
+                                )
+
+                        )
+
+                )
+
+            [1] => Array
+                (
+                    [file] => /localssd/rocketapp/translate.php
+                    [line] => 89
+                    [function] => downloadQueue
+                    [class] => SoapClient
+                    [type] => ->
+                    [args] => Array
+                        (
+                            [0] => <?xml version="1.0" ?>
+			<auth>
+			  <username>CHERYL1</username>
+			  <password>PAUL1</password>
+			  <ownerid>RESILIENT</ownerid>
+			</auth>
+                        )
+
+                )
+
+        )
+
+    [previous:Exception:private] => 
+    [faultstring] => looks like we got no XML document
+    [faultcode] => Client
+    [faultcodens] => http://schemas.xmlsoap.org/soap/envelope/
+)

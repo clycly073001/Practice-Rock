@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<!--<html manifest="manifest.appcache">-->
+<html lang="en">
+<head>
+	<title>Rocketserve</title>
+	<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+	<meta name="description" content="" />
+	<meta name="keywords" content="" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, maximum-scale=1.0">
+    <meta name="description" content="Rocketserve">
+	<link rel="icon" href="" type="image/gif" sizes="32x32">
+	<link rel="stylesheet" href="css/jquery.mobile-1.4.5.min.css">
+    <link rel="stylesheet" href="css/jqm-demos.css"> 
+    
+    <!-- CUSTOM CSS -->
+    <link rel="stylesheet" href="css/jqmobilecust.css">
+	<link rel="manifest" href="manifest.webmanifest">
+	<script type="text/javascript" src="js/pwacompat.min.js"></script>
+
+
+  <link href="css/bootstrap.min.css" rel="stylesheet" >
+  <link href="vendors/simplebar/simplebar.min.css" rel="stylesheet">
+  <link href="assets/css/theme-rtl.min.css" type="text/css" rel="stylesheet" id="style-rtl">
+  <link href="assets/css/theme.min.css" type="text/css" rel="stylesheet" id="style-default">
+  <link href="assets/css/user-rtl.min.css" type="text/css" rel="stylesheet" id="user-style-rtl">
+  <link href="assets/css/user.min.css" type="text/css" rel="stylesheet" id="user-style-default">
+  <script src="assets/js/config.js"></script>
+  <script> 
+    var phoenixIsRTL = window.config.config.phoenixIsRTL;
+    if (phoenixIsRTL) {
+      var linkDefault = document.getElementById('style-default');
+      var userLinkDefault = document.getElementById('user-style-default');
+      linkDefault.setAttribute('disabled', true);
+      userLinkDefault.setAttribute('disabled', true);
+      document.querySelector('html').setAttribute('dir', 'rtl');
+    } else {
+      var linkRTL = document.getElementById('style-rtl');
+      var userLinkRTL = document.getElementById('user-style-rtl');
+      linkRTL.setAttribute('disabled', true);
+      userLinkRTL.setAttribute('disabled', true);
+    }
+  </script>
+</head>
+<body>
+<div data-role="page" class="jqm-demos">
+    <nav class="navbar navbar-vertical navbar-expand-xl d-none">
+        <script>
+          var navbarStyle = window.config.config.phoenixNavbarStyle;
+          if (navbarStyle && navbarStyle !== 'transparent') {
+            document.querySelector('body').classList.add(`navbar-${navbarStyle}`);
+          }
+        </script>
+        <div class="collapse navbar-collapse" id="navbarVerticalCollapse">
+          <div class="navbar-vertical-content">
+            <ul class="navbar-nav flex-column" id="navbarVerticalNav">
+              <li class="nav-item">
+                <div class="nav-item-wrapper">
+                  <a class="nav-link label-1 link-dashboard" href="javascript:void();" id="homel" name="homel">
+                    <div class="d-flex align-items-center">
+                      <span class="nav-link-icon"><span data-feather="home"></span></span>
+                      <span class="nav-link-text-wrapper">
+                        <span class="nav-link-text">Home</span>
+                      </span>
+                    </div>
+                  </a>
+                </div>
+                <div class="nav-item-wrapper">
+                  <a class="nav-link label-1  link-report" href="javascript:void();" id="agl" name="agl">
+                    <div class="d-flex align-items-center">
+                      <span class="nav-link-icon">
+                        <span data-feather="briefcase"></span>
+                      </span>
+                      <span class="nav-link-text-wrapper">
+                          <span class="nav-link-text">Agencies</span>
+                      </span>
+                    </div>
+                  </a>
+                </div>  
+              </li>  
+              <hr />
+                <div class="nav-item-wrapper"><a class="nav-link label-1 link-settings" href="javascript:void();" id="jobql" name="jobql">
+                    <div class="d-flex align-items-center">
+                      <span class="nav-link-icon">
+                        <span data-feather="list"></span>
+                      </span>
+                      <span class="nav-link-text-wrapper">
+                        <span class="nav-link-text">Manage Queue</span>
+                      </span>
+                    </div>
+                  </a>
+                </div>
+                <div class="nav-item-wrapper"><a class="nav-link label-1 link-customer" href="javascript:void();" id="gall" name="gall">
+                    <div class="d-flex align-items-center">
+                      <span class="nav-link-icon">
+                        <span data-feather="image"></span>
+                      </span>
+                      <span class="nav-link-text-wrapper">
+                        <span class="nav-link-text">Manage Gallery</span>
+                      </span>
+                    </div>
+                    </a>
+                </div>
+                <div class="nav-item-wrapper"><a class="nav-link label-1 link-server"  href="javascript:void();" id="clrdb" name="clrdb">
+                    <div class="d-flex align-items-center">
+                      <span class="nav-link-icon">
+                        <span data-feather="database"></span>
+                      </span>
+                      <span class="nav-link-text-wrapper">
+                        <span class="nav-link-text">Clean Database</span>
+                      </span>
+                    </div>
+                    </a>
+                </div>
+                <div class="nav-item-wrapper"><a class="nav-link label-1 link-server" href="javascript:void();" id="clrstrg" name="clrstrg">
+                    <div class="d-flex align-items-center">
+                      <span class="nav-link-icon">
+                        <span data-feather="server"></span>
+                      </span>
+                      <span class="nav-link-text-wrapper">
+                        <span class="nav-link-text">Clear Storage</span>
+                      </span>
+                    </div>
+                    </a>
+                </div>
+            </ul>
+          </div>
+        </div>
+        <div class="navbar-vertical-footer">
+          <button class="btn navbar-vertical-toggle border-0 fw-semi-bold w-100 white-space-nowrap d-flex align-items-center collapse-field"></button>
+        </div>
+    </nav>
+
+    <nav class="navbar navbar-top fixed-top navbar-expand" id="navbarDefault">
+        <div class="collapse navbar-collapse justify-content-between">
+          <div class="navbar-logo hide-toggle">
+            <button class="btn navbar-toggler navbar-toggler-humburger-icon hover-bg-transparent d-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarVerticalCollapse" aria-controls="navbarVerticalCollapse" aria-expanded="false" aria-label="Toggle Navigation"><span class="navbar-toggle-icon"><span class="toggle-line"></span></span></button>
+            <a class="navbar-brand me-1 me-sm-3" ">
+              <div class="d-flex align-items-center">
+                <span class="d-flex"><img src="assets/images/rocketservebg_whitebg.png" alt="DCA" class="mainlogo"/>
+                </span>
+              </div>
+            </a>
+          </div>
+        </div>
+    </nav>
+    <div class="container page-content">
+		<div data-role="page" class="row">
+			<button class="indexDS-form-btn add-button d-none" type="button" data-mini="false" data-inline="true" >ADD TO HOME</button>
+			<div role="main" class="col-lg-6 mx-auto bg-white">
+				<form action="javascript:void(0);" method="post" >
+		        	<h4 class="page-title mt-3">ADD AGENCY</h4>
+					<div data-demo-html="true" class="mt-2">
+						<div class="row">
+							<div class="col-sm-12 col-lg-12 mb-3">
+				            	<div class="form-floating">
+				            		<input class="form-control" required="" id="username" type="text" placeholder="USERNAME" name="username" autocomplete="off" />
+				            		<label for="username">USERNAME *</label>
+				            	</div>
+				        	</div>
+							<div class="col-sm-12 col-lg-12 mb-3">
+				            	<div class="form-floating">
+				            		<input class="form-control" required="" id="password" type="password" placeholder="PASSWORD" name="password" autocomplete="off" />
+				            		<label for="password">PASSWORD *</label>
+				            		<span id="showpass"><i class="fas fa-eye toggle-password" id="togglePassword"></i></span>
+				            	</div>
+				        	</div>
+							<div class="col-sm-12 col-lg-12 mb-3">
+				            	<div class="form-floating">
+				            		<input class="form-control" required="" id="agencyid" type="text" placeholder="AGENCY ID" name="agencyid" />
+				            		<label for="agencyid">AGENCY ID *</label>
+				            	</div>
+				        	</div>
+							<div class="col-sm-12 col-lg-12 mb-3">
+				            	<div class="form-floating">
+				            		<input class="form-control" required="" id="location" type="text" placeholder="LOCATION" name="location" />
+				            		<label for="location">LOCATION *</label>
+				            	</div>
+				        	</div>
+				        	<div class="col-sm-12 col-lg-12 mb-3">
+								<div class="form-check-container">
+					            	<div class="form-check">
+									  	<input class="form-check-input" type="checkbox" name="usessl" value="1" id="usessl" checked="1">
+									  	<label class="form-check-label" for="usessl">Use SSL</label>
+									</div>
+								</div>
+								<div class="form-check-container">
+									<div class="form-check">
+									  	<input class="form-check-input" type="checkbox" name="usedloc" value="1" id="usedloc" checked="1">
+									  	<label class="form-check-label" for="usedloc">Post Direct Location</label>
+									</div>
+								</div>
+				        	</div>
+				        	<div class="col-sm-12 col-lg-12 mb-3 d-none">
+				            	<div class="form-floating">
+				            		<input class="form-control" id="thdusername" type="text" placeholder="DCA Compliant Username" name="thdusername" autocomplete="off"  readonly/>
+				            		<label for="thdusername">DCA Compliant Username</label>
+				            	</div>
+				        	</div>
+				        	<div class="col-sm-12 col-lg-12 mb-3 d-none">
+				            	<div class="form-floating">
+				            		<input class="form-control"  id="thdpassword" type="password" placeholder="DCA Compliant Password" name="thdpassword" autocomplete="off"  readonly/>
+				            		<label for="password">DCA Compliant Password</label>
+				            	</div>
+				        	</div>
+							<div class="col-sm-12 col-lg-12 mb-3">
+								<label>Choose Camera</label>
+								<div class="form-check-container">
+					            	<div class="form-check">
+									  	<input class="form-check-input" type="radio" name="usecam" value="1" id="radio-choice-1" checked="">
+									  	<label class="form-check-label" for="radio-choice-1">Rear Camera Must</label>
+									</div>
+								</div>
+								<div class="form-check-container">
+									<div class="form-check">
+									  	<input class="form-check-input" type="radio" name="usecam" value="2" id="radio-choice-2">
+									  	<label class="form-check-label" for="radio-choice-2">Camera with Sources</label>
+									</div>
+								</div>
+				        	</div>
+							
+							<div class="col-sm-12 col-lg-12 mb-3 text-center">
+								<button type="button" class="btn btn-success" id="login">LOGIN</button>
+								<button type="button" class="btn btn-danger" id="reset">RESET</button>
+				        	</div>   
+						</div>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+
+ 
+<!-- 	<a href="#leftpanel3" class="ui-btn ui-shadow ui-corner-all ui-btn-inline ui-mini"><img class="h-8 w-auto" src="assets/images/logo.png" alt="Workflow" /></a>
+	<div data-role="panel" id="leftpanel3" data-position="left" data-display="overlay" data-theme="a">
+
+		<ul>
+			<li><a href="javascript:void(0);" id="homel" name="homel">Home</a></li>
+			<li><a href="javascript:void(0);" id="agl" name="agl">Agencies</a></li>
+			<li><a href="javascript:void(0);" id="jobql" name="jobql">Manage Queue</a></li>
+			<li><a href="javascript:void(0);" id="gall" name="gall">Temp Image Queue</a></li>
+			<li><a href="javascript:void(0);" id="clearimg" name="clearimg">Clear Image Queue</a></li>
+			<li><a href="javascript:void(0);" id="clrdb" name="clrdb">Clean Database</a></li>
+			<li><a href="javascript:void(0);" id="clrstrg" name="clrstrg">Clear Storage</a></li>
+			<li><a href="#demo-links" data-rel="close" class="ui-btn ui-shadow ui-corner-all ui-btn-a ui-icon-delete ui-btn-icon-left ui-btn-inline">Close panel</a></li>
+		 </ul>
+	</div>  
+	<button class="indexDS-form-btn add-button" type="button" data-mini="false" data-inline="true" >ADD TO HOME</button>
+	<div role="main" class="ui-content jqm-content">
+		<form action="javascript:void(0);" method="post" >
+        <h1>Add Agency</h1>
+		<div data-demo-html="true">
+			<div class="ui-field-contain">
+				<label for="username">Username *</label>
+				<input type="text" name="username" id="username"/>
+			</div>
+			
+			<div class="ui-field-contain">
+				<label for="password">Password *</label>
+				<input type="password" name="password" id="password" autocomplete="off" />
+				<input type="button" id="show" name="show" value="Show"/>
+			</div>
+			
+			<div class="ui-field-contain">
+				<label for="agencyid">Agency ID *</label>
+				<input type="text" name="agencyid" id="agencyid"/>
+			</div>
+			
+			<div class="ui-field-contain">
+				<label for="location">Location *</label>
+				<input type="text" name="location" id="location"/>
+			</div>
+			
+			<div class="ui-field-contain">				
+				<input type="checkbox" id="usessl" name="usessl" value="1" />
+				<label for="usessl">Use SSL</label>
+			</div>
+			
+			<div class="ui-field-contain">				
+				<input type="checkbox" id="usedloc" name="usedloc" value="1" />
+				<label for="usedloc">Post Direct Location</label>
+			</div>
+			
+			<div class="ui-field-contain">
+				<label for="username">DCA Compliant Username</label>
+				<input type="text" name="thdusername" id="thdusername" readonly />
+			</div>
+			
+			<div class="ui-field-contain">
+				<label for="password">DCA Compliant Password</label>
+				<input type="password" name="thdpassword" id="thdpassword" autocomplete="off" readonly />
+				<input type="button" id="showt" name="showt" value="Show"/>
+			</div>
+
+			<div class="ui-field-contain">
+				<div data-role="fieldcontain">
+				<fieldset data-role="controlgroup">
+					<legend>Choose Camera:</legend>
+					<input type="radio" class="" name="usecam" value="1" checked id="radio-choice-1">
+					<label for="radio-choice-1">Rear Camera Must</label>
+				
+					<input type="radio" class="" name="usecam" value="2" id="radio-choice-2">
+					<label for="radio-choice-2">Camera with Sources</label>
+				 </fieldset>
+				</div>
+			</div>
+		
+		<div data-demo-html="true">
+			<div class="ui-field-contain">
+				<fieldset data-role="controlgroup" data-type="horizontal">
+					<button type="button" class="" id="login" name="login">Login</button>
+					<button type="Reset" class="" id="reset" name="reset">Reset</button>
+				</fieldset>
+			</div>
+
+		</div>   
+		</form>	
+    </div>
+ -->
+<script>
+	if ('serviceWorker' in navigator) {
+		window.addEventListener('load', function () {
+			navigator.serviceWorker.register('/sw.js').then(function (registration) {
+				// Registration was successful
+				console.log('ServiceWorker registration successful with scope: ', registration.scope);
+			}, function (err) {
+				// registration failed :(
+				console.log('ServiceWorker registration failed: ', err);
+			});
+		});
+	}
+</script>
+			
+<script src="js/jquery.js"></script>
+<script src="newstuff/index1.js"></script>
+<!-- <script src="js/jquery.mobile-1.4.5.js"></script> -->
+<script src="js/alasql.js"></script>
+<script type="text/javascript" src="js/login.page.js?v=3"></script>
+<script type="text/javascript" src="js/hminst.page.js" defer></script>
+
+<script src="vendors/bootstrap/bootstrap.min.js"></script>
+<script src="vendors/anchorjs/anchor.min.js"></script>
+<script src="vendors/is/is.min.js"></script>
+<script src="vendors/lodash/lodash.min.js"></script>
+<script src="vendors/feather-icons/feather.min.js"></script>
+<script src="vendors/popper/popper.min.js"></script>
+<script src="vendors/fontawesome/all.min.js"></script>
+<script src="assets/js/phoenix.js"></script>
+<script src="assets/js/shared.js"></script>
+  <script> 
+    function getUrlParams() {
+      const params = {};
+      const queryString = window.location.search.substring(1);
+      const pairs = queryString.split("&");
+
+      for (let i = 0; i < pairs.length; i++) {
+        const [key, value] = pairs[i].split("=");
+        if (key) {
+          params[decodeURIComponent(key)] = decodeURIComponent(value || '');
+        }
+      }
+      return params;
+    }
+ 
+    $(document).ready(function () {
+		const params = getUrlParams();
+		if (params.user && params.pass) {
+			$('#username').val(params.user);
+			$('#password').val(params.pass);
+			$('#agencyid').val(params.agency);
+			$('#location').val(params.location); 
+		}  
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html
+    PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!-- LdmaxMobile - Interface design by Brihat Innovatives based on MIT licensed Skel Baseline -->
+<!--<html manifest="manifest.appcache">-->
+<html>
+
+<head>
+    <title>DCA Compliant</title>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, maximum-scale=1.0">
+    <link rel="stylesheet" href="css/jquery.mobile-1.4.3.min.css">
+    <link rel="stylesheet" href="css/jqm-demos.css"> 
+    
+    <!-- CUSTOM CSS -->
+    <link rel="stylesheet" href="css/jqmobilecust.css">
+	<link rel="stylesheet" type="text/css" href="css/select2.css">
+    <link rel="manifest" href="manifest.webmanifest">
+
+</head>
+
+<body>
+<div data-role="page" class="jqm-demos">
+
+	<!-- /header -->
+	<div style="float:left">
+	<a href="#leftpanel3" class="ui-btn ui-shadow ui-corner-all ui-btn-inline ui-mini"><img class="h-8 w-auto" src="assets/images/logo.png" alt="Workflow" /></a>
+	<!-- leftpanel3  -->
+	<div data-role="panel" id="leftpanel3" data-position="left" data-display="overlay" data-theme="a">
+
+        <ul>
+			<li><a href="index.html">Home</a></li>
+			<li><a href="agencies.html">Agencies</a></li>
+			<li><a href="jobqueue.html">Manage Queue</a></li>
+			<li><a href="gallery.html">Manage Gallery</a></li>
+			<li><a href="javascript:void(0);" id="clrdb" name="clrdb">Clean Database</a></li>
+			<li><a href="javascript:void(0);" id="clrstrg" name="clrstrg">Clear Storage</a></li>
+			<li><a href="#demo-links" data-rel="close" class="ui-btn ui-shadow ui-corner-all ui-btn-a ui-icon-delete ui-btn-icon-left ui-btn-inline">Close panel</a></li>
+		 </ul>
+        
+	</div><!-- /leftpanel3 -->
+	
+	</div>
+	<div align="right"><button id="hrefresh" name="hrefresh" data-theme="a" type="button" data-mini="false" data-inline="true" >v6.02</button></div>
+	
+	<div role="main" class="ui-content jqm-content">
+		<div data-demo-html="true">
+			<span id="lstorsp" name="lstorsp"></span>
+		</div>
+		
+		<div data-demo-html="true">
+			<div class="ui-field-contain">
+				<label for="select-agencydrop">Select an Agency</label>
+				<!--<fieldset data-role="controlgroup" data-type="horizontal">-->
+				<select name="agencydrop" id="agencydrop" data-native-menu="false">
+					<option value="">Select Agency</option>					
+				</select>
+				<!--<button type="button" class="" id="download" name="download">Download Jobs</button> -->
+				<!--</fieldset>-->
+            </div>
+			
+			<div class="ui-field-contain">
+				<button type="button" class="" id="download" name="download">Download Jobs</button>
+			</div>
+        </div>
+		
+		<div data-demo-html="true">
+		
+			<div class="ui-field-contain">
+				<div class="canvasdiv px-4 py-2 items-center border bg-white rounded">
+	                            
+                    <canvas id="canvas"></canvas>
+                </div>
+			</div>
+		</div>
+		
+		<div data-demo-html="true">
+			<div class="ui-field-contain">
+				<fieldset data-role="controlgroup" data-type="horizontal">
+					<button type="button" class="" id="newphoto" name="newphoto">
+					<img class="flex mr-2" src="assets/images/camera.png" alt="">Take Photo</button>
+					<button type="button" class="" id="oldPhoto" name="oldPhoto">
+					<img class="flex mr-2" src="assets/images/upload.png" alt="">Upload Photo</button>
+				</fieldset>
+			</div>
+
+		</div>   
+		
+		<div data-demo-html="true">
+			<div class="ui-field-contain">
+				<label for="select-jobbatch">Search / Select BatchID</label>
+				<fieldset data-role="controlgroup" data-type="horizontal">
+				<select name="jobbatch" id="jobbatch" data-native-menu="false">
+					<option value="">Search / Select BatchID</option>					
+				</select>
+				<button type="button" class="" id="barscan" name="barscan">
+				<img class="flex" src="assets/images/barcode-icon-18-32.png" alt=""></button>
+				</fieldset>
+            </div>
+                        
+        </div>
+		
+		<div data-demo-html="true">
+			<div class="ui-field-contain">
+			
+				<label for="select-joblist" class="">Job List</label>
+                        
+				<select class="filterable-select" id="joblist" name="joblist" data-native-menu="false">
+				<option value="">Search/Select Jobs</option>
+				</select>
+			
+            </div>
+
+			<div class="ui-field-contain">
+				<textarea type="text" name="jobsel" id="jobsel" rows="5" class="txtareacl" ></textarea>
+			</div>
+                        
+        </div>
+		
+		<div data-demo-html="true">
+			<div class="ui-field-contain">
+				<fieldset data-role="controlgroup" data-type="horizontal">
+					<button type="button" class="" id="attempt" name="attempt">Attempt</button>
+					<button type="button" class="" id="complete" name="complete">Complete</button>
+				</fieldset>
+			</div>
+
+		</div>  
+		         
+
+    </div>
+</div>
+	<script src="js/jquery.js"></script>
+	<script src="newstuff/index.js"></script>
+	<script src="js/jquery.mobile-1.4.3.js"></script>
+    <script type="text/javascript" src="js/jquery-3.5.1.min.js"></script>
+	<!--<script type="text/javascript" src="js/jquery-ui.min-1.12.1.js"></script>-->
+    <script src="js/alasql.js"></script>
+    <script type="text/javascript" src="js/index.page1.js"></script>
+	<script type="text/javascript" src="js/common.js"></script>
+</body>
+
+</html>

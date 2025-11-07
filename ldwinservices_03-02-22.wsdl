@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<definitions xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:SOAP-ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tns="$namespace" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns="http://schemas.xmlsoap.org/wsdl/" targetNamespace="$namespace">
+<types>
+<xsd:schema targetNamespace="$namespace"
+>
+ <xsd:import namespace="http://schemas.xmlsoap.org/soap/encoding/" />
+ <xsd:import namespace="http://schemas.xmlsoap.org/wsdl/" />
+</xsd:schema>
+</types>
+<message name="getTimeRequest">
+  <part name="jxml" type="xsd:string" /></message>
+<message name="getTimeResponse">
+  <part name="getTime" type="xsd:string" /></message>
+<message name="addAddressRequest">
+  <part name="jxml" type="xsd:string" /></message>
+<message name="addAddressResponse">
+  <part name="addAddress" type="xsd:string" /></message>
+<message name="downloadQueueRequest">
+  <part name="jxml" type="xsd:string" /></message>
+<message name="downloadQueueResponse">
+  <part name="downloadQueue" type="xsd:string" /></message>
+<message name="downloadMsgsRequest">
+  <part name="jxml" type="xsd:string" /></message>
+<message name="downloadMsgsResponse">
+  <part name="downloadMsgs" type="xsd:string" /></message>  
+<portType name="ldPortType">
+  <operation name="getTime">
+    <documentation>getTime</documentation>
+    <input message="tns:getTimeRequest"/>
+    <output message="tns:getTimeResponse"/>
+  </operation>
+  <operation name="addAddress">
+    <documentation>addAddress</documentation>
+    <input message="tns:addAddressRequest"/>
+    <output message="tns:addAddressResponse"/>
+  </operation>
+  <operation name="downloadQueue">
+    <documentation>downloadQueue</documentation>
+    <input message="tns:downloadQueueRequest"/>
+    <output message="tns:downloadQueueResponse"/>
+  </operation>
+  <operation name="downloadMsgs">
+    <documentation>downloadMsgs</documentation>
+    <input message="tns:downloadMsgsRequest"/>
+    <output message="tns:downloadMsgsResponse"/>
+  </operation>
+</portType>
+<binding name="ldBinding" type="tns:ldPortType">
+  <soap:binding style="rpc" transport="http://schemas.xmlsoap.org/soap/http"/>
+  <operation name="getTime">
+    <soap:operation soapAction="urn:ld#getTime" style="rpc"/>
+    <input><soap:body use="encoded" namespace="urn:ld" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/></input>
+    <output><soap:body use="encoded" namespace="urn:ld" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/></output>
+  </operation>
+  <operation name="addAddress">
+    <soap:operation soapAction="urn:ld#addAddress" style="rpc"/>
+    <input><soap:body use="encoded" namespace="urn:ld" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/></input>
+    <output><soap:body use="encoded" namespace="urn:ld" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/></output>
+  </operation>
+  <operation name="downloadQueue">
+    <soap:operation soapAction="urn:ld#downloadQueue" style="rpc"/>
+    <input><soap:body use="encoded" namespace="urn:ld" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/></input>
+    <output><soap:body use="encoded" namespace="urn:ld" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/></output>
+  </operation>
+  <operation name="downloadMsgs">
+    <soap:operation soapAction="urn:ld#downloadMsgs" style="rpc"/>
+    <input><soap:body use="encoded" namespace="urn:ld" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/></input>
+    <output><soap:body use="encoded" namespace="urn:ld" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/></output>
+  </operation>
+</binding>
+<service name="ld">
+  <port name="ldPort" binding="tns:ldBinding">
+    <soap:address location="https://weoverridethis.com/ldwinservices.php"/>
+  </port>
+</service>
+</definitions>
